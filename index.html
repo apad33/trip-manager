@@ -1918,6 +1918,10 @@ document.getElementById('ba-cat').addEventListener('change', function(){
 // pctColor() 는 공통 함수로 재정의
 
 window.totalSpent=function(){return budgetExpenses.filter(e=>e.spend==='지출완료').reduce((s,e)=>s+(parseInt(e.amount)||0),0);}
+/* 아직 안 나간 돈: 지출예정(결의 있음) / 곧나갈(내가 메모해 둔 것, 결재상태 '곧나갈') */
+window.isSoon=function(e){return e.spend!=='지출완료'&&e.approval==='곧나갈';}
+window.isPlanned=function(e){return e.spend!=='지출완료'&&e.approval!=='곧나갈';}
+window.sumAmt=function(list){return list.reduce((s,e)=>s+(parseInt(e.amount)||0),0);}
 window.totalApproved=function(){return budgetExpenses.filter(e=>e.approval==='결재완료').reduce((s,e)=>s+(parseInt(e.amount)||0),0);}
 window.catSpent=function(name){return budgetExpenses.filter(e=>e.cat===name&&e.spend==="지출완료").reduce((s,e)=>s+(parseInt(e.amount)||0),0);}
 window.subSpentOf=function(catName,subName){
@@ -1929,15 +1933,18 @@ window.catTotal=function(name){return budgetExpenses.filter(e=>e.cat===name).red
 window.renderBudgetDash=function(){
   const spent = totalSpent();
   const approved = totalApproved();
-  const pending = budgetExpenses.filter(e=>e.approval==='미결재'||e.approval==='결재중').reduce((s,e)=>s+(parseInt(e.amount)||0),0);
+  const planned = sumAmt(budgetExpenses.filter(isPlanned));
+  const soon = sumAmt(budgetExpenses.filter(isSoon));
   const remain = BUDGET_TOTAL - spent;
+  const real = remain - planned - soon;
   const p = pct(spent, BUDGET_TOTAL);
   document.getElementById('b-dash-metrics').innerHTML=`
     <div class="mc"><div class="mc-lbl">총 예산</div><div class="mc-val" style="font-size:16px;">${BUDGET_TOTAL.toLocaleString()}원</div><div class="mc-sub">153,000천원</div></div>
     <div class="mc"><div class="mc-lbl">지출 완료</div><div class="mc-val" style="color:var(--red);font-size:16px;">${spent.toLocaleString()}원</div><div class="mc-sub" style="color:var(--red);">${p}% 집행</div></div>
-    <div class="mc"><div class="mc-lbl">잔액</div><div class="mc-val" style="color:var(--green);font-size:16px;">${remain.toLocaleString()}원</div><div class="mc-sub">${Math.round(remain/1000).toLocaleString()}천원</div></div>
-    <div class="mc"><div class="mc-lbl">결재완료</div><div class="mc-val" style="color:var(--blue);font-size:16px;">${approved.toLocaleString()}원</div></div>
-    <div class="mc"><div class="mc-lbl">미결재·결재중</div><div class="mc-val" style="color:var(--amber);font-size:16px;">${pending.toLocaleString()}원</div></div>
+    <div class="mc"><div class="mc-lbl">지출예정</div><div class="mc-val" style="color:var(--amber);font-size:16px;">${planned.toLocaleString()}원</div><div class="mc-sub">결의했지만 아직 안 나간 돈</div></div>
+    <div class="mc"><div class="mc-lbl">곧 나갈 돈</div><div class="mc-val" style="color:var(--amber);font-size:16px;">${soon.toLocaleString()}원</div><div class="mc-sub">결재상태 '곧나갈'로 적어 둔 것</div></div>
+    <div class="mc" style="border:2px solid var(--green);"><div class="mc-lbl">실제 남는 잔액</div><div class="mc-val" style="color:${real<0?'var(--red)':'var(--green)'};font-size:18px;">${real.toLocaleString()}원</div><div class="mc-sub">예산 − 지출완료 − 지출예정 − 곧 나갈 돈</div></div>
+    <div class="mc"><div class="mc-lbl">장부상 잔액</div><div class="mc-val" style="font-size:16px;">${remain.toLocaleString()}원</div><div class="mc-sub">예산 − 지출완료</div></div>
     <div class="mc"><div class="mc-lbl">수입(이자·포인트 등)</div><div class="mc-val" style="color:var(--blue);font-size:16px;">${totalIncome().toLocaleString()}원</div><div class="mc-sub">집행액과 별도</div></div>
     <div class="mc"><div class="mc-lbl">지출 건수</div><div class="mc-val">${budgetExpenses.length}건</div></div>
   `;
@@ -1948,14 +1955,16 @@ window.renderBudgetDash=function(){
     const p = pct(spent, cat.budget);
     const over = spent > cat.budget;
     const color = pctColor(p);
-    const pendingAmt = budgetExpenses.filter(e=>e.cat===cat.name&&(e.approval==='미결재'||e.approval==='결재중')).reduce((s,e)=>s+(parseInt(e.amount)||0),0);
+    const pendingAmt = sumAmt(budgetExpenses.filter(e=>e.cat===cat.name&&e.spend!=='지출완료'));
     const remain = cat.budget - spent;
+    const realRemain = remain - pendingAmt;
 
     // 소분류별 집계
     const subRows = cat.subs.map(sub=>{
       const subSpent = budgetExpenses.filter(e=>e.cat===cat.name&&e.subcat===sub.name&&e.spend==='지출완료').reduce((s,e)=>s+(parseInt(e.amount)||0),0);
-      const subPend = budgetExpenses.filter(e=>e.cat===cat.name&&e.subcat===sub.name&&(e.approval==='미결재'||e.approval==='결재중')).reduce((s,e)=>s+(parseInt(e.amount)||0),0);
+      const subPend = sumAmt(budgetExpenses.filter(e=>e.cat===cat.name&&e.subcat===sub.name&&e.spend!=='지출완료'));
       const subRemain = sub.budget - subSpent;
+      const subReal = subRemain - subPend;
       const subP = pct(subSpent, sub.budget);
       const subOver = subSpent > sub.budget;
       const subColor = pctColor(subP);
@@ -1969,7 +1978,7 @@ window.renderBudgetDash=function(){
             <span>집행 <strong style="color:${subColor};">${subP}%</strong>${subOver?' ⚠':''}</span>
             <span>잔액 <strong style="color:${subOver?'var(--red)':'var(--green)'};">${subOver?'-':''}${Math.abs(subRemain).toLocaleString()}원</strong></span>
           </div>
-          ${subPend>0?`<span style="color:var(--amber);">결재중 ${subPend.toLocaleString()}원</span>`:''}
+          ${subPend>0?`<span style="color:var(--amber);">나갈 돈 ${subPend.toLocaleString()}원 → 실잔액 <strong style="color:${subReal<0?'var(--red)':'var(--green)'};">${subReal.toLocaleString()}원</strong></span>`:''}
         </div>
         <div class="bar-wrap" style="height:5px;"><div class="bar-fill" style="width:${subP}%;background:${subColor};height:5px;"></div></div>
       </div>`;
@@ -1988,7 +1997,7 @@ window.renderBudgetDash=function(){
           <span>집행률 <strong style="color:${color};">${p}%</strong>${over?' ⚠ 초과':''}</span>
           <span>잔액 <strong style="color:${over?'var(--red)':'var(--green)'};">${over?'-':''}${Math.abs(remain).toLocaleString()}원</strong></span>
         </div>
-        ${pendingAmt>0?`<span style="color:var(--amber);">결재중 ${pendingAmt.toLocaleString()}원</span>`:''}
+        ${pendingAmt>0?`<span style="color:var(--amber);">나갈 돈 ${pendingAmt.toLocaleString()}원 → 실잔액 <strong style="color:${realRemain<0?'var(--red)':'var(--green)'};">${realRemain.toLocaleString()}원</strong></span>`:''}
       </div>
       <div class="bar-wrap"><div class="bar-fill" style="width:${p}%;background:${color};"></div></div>
       <div id="sub-${idx}" style="display:none;margin-top:10px;">${subRows||`<div style="font-size:12px;color:var(--text3);padding:6px 0;">등록된 소분류 지출 없음</div>`}</div>
