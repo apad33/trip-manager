@@ -346,6 +346,7 @@ table th,table td{font-size:13px;}
 .td-bz{display:grid;grid-template-columns:80px 1fr 40px;gap:8px;align-items:center;font-size:13px;padding:4px 0;}
 #app-todo .evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;}
 #app-todo .evgrid .ev{margin:0;}
+#app-todo .cxd{margin-top:12px;font-size:12.5px;color:var(--ink3);}#app-todo .cxd summary{cursor:pointer;padding:4px 0;}#app-todo .cxd s{color:var(--ink3);}
 #app-todo .wboard{grid-template-columns:repeat(5,minmax(170px,1fr));}
 #app-todo .wbody{display:flex;flex-direction:column;gap:6px;min-height:120px;}
 #app-todo .wc{border:1px solid var(--line);border-left-width:3px;border-radius:0 8px 8px 0;padding:6px 8px;font-size:12px;line-height:1.5;cursor:pointer;background:var(--card)!important;color:var(--ink)!important;text-decoration:none!important;}
@@ -806,11 +807,10 @@ table th,table td{font-size:13px;}
       <button class="ghost" onclick="calNow()">오늘</button>
       <button class="ghost" onclick="calMove(1)">▶</button>
     </span>
-    <span class="tally" id="tally"></span>
+    <span id="tally" style="display:none"></span>
     <span class="tools">
-      <span id="syncbadge" class="sync" onclick="retrySync()" title="눌러서 다시 시도">연결 안 됨</span>
-      <button class="ghost" onclick="openRoutine()">반복업무</button>
-      <button class="ghost" onclick="pullNow()">새로고침</button>
+      <span id="syncbadge" style="display:none"></span>
+      <button class="ghost" onclick="schReload()">새로고침</button>
       <button class="ghost" onclick="openLink()">연결</button>
     </span>
   </div>
@@ -829,16 +829,6 @@ table th,table td{font-size:13px;}
     <div class="panel" id="panel"></div>
   </div>
 
-</div>
-
-<div class="dock">
-  <div class="in">
-    <input type="text" id="q-title" placeholder="할 일 적고 Enter" onkeydown="if(event.key==='Enter')quickAdd()">
-    <input type="date" id="q-date">
-    <select id="q-when"><option>아무때나</option><option>오전</option><option>오후</option></select>
-    <select id="q-tag"></select>
-    <button class="add" onclick="quickAdd()">추가</button>
-  </div>
 </div>
 
 <div class="veil" id="v-routine">
@@ -864,22 +854,15 @@ table th,table td{font-size:13px;}
 </div>
 <div class="veil" id="v-link">
   <div class="sheet">
-    <h3>구글시트 연결</h3>
-    <p class="lede">Apps Script 웹 앱 주소를 넣으면 이 화면의 내용이 시트에 저장됩니다.</p>
-    <div class="f"><label>웹 앱 URL</label><input type="text" id="lk-url" placeholder="https://script.google.com/macros/s/.../exec"></div>
-    <div style="display:flex;gap:7px;align-items:center;">
-      <button class="add" onclick="saveLink()">저장하고 불러오기</button>
-      <button class="ghost" onclick="closeAll()">닫기</button>
-      <button class="ghost" style="margin-left:auto;" onclick="clearLink()">연결 끊기</button>
-    </div>
-    <p class="lede" style="margin:14px 0 0;">연결을 끊으면 이 브라우저에만 저장됩니다. 시트 데이터는 지워지지 않습니다.</p>
-    <div class="lk-sec">
-      <h3>월간일정 시트 (보기 전용)</h3>
+<input type="hidden" id="lk-url">
+    <div>
+      <h3>월간일정 시트 연결</h3>
       <p class="lede">★ 월간일정관리 시트의 Apps Script 웹 앱 주소와 비밀키예요. 달력에 사업 일정이 같이 보여요.<br>휴가·초과근무·출장은 출장 관리 → 설정의 근태·출장관리 시트 연결을 그대로 써요.</p>
       <div class="f"><label>웹 앱 URL</label><input type="text" id="lk-surl" placeholder="https://script.google.com/macros/s/.../exec"></div>
       <div class="f"><label>비밀키</label><input type="password" id="lk-skey" autocomplete="off"></div>
       <div style="display:flex;gap:7px;align-items:center;">
         <button class="add" onclick="saveSchLink()">저장하고 불러오기</button>
+        <button class="ghost" onclick="closeAll()">닫기</button>
         <button class="ghost" style="margin-left:auto;" onclick="clearSchLink()">연결 끊기</button>
       </div>
     </div>
@@ -1091,7 +1074,9 @@ function routinesOn(ds){
     return dm===(r.day||1);
   });
 }
-function itemsOn(ds){
+function itemsOn(ds){ return [];
+}
+function itemsOnOld(ds){
   const rs=routinesOn(ds).map(r=>({kind:'r',id:r.id,title:r.title,tag:r.tag,when:r.when||'아무때나',
     key:false,done:!!(r.done&&r.done[ds]),date:ds,rep:repLabel(r)}));
   const ts=todos.filter(t=>t.date===ds).sort((a,b)=>(a.order||0)-(b.order||0))
@@ -1175,25 +1160,12 @@ function itemHtml(it,o){
 
 /* ── 오른쪽 패널 ── */
 function renderPanel(){
-  const its=itemsOn(selDate),left=its.filter(x=>!x.done),dn=its.filter(x=>x.done);
-  const od=overdue();
-  const d=pd(selDate);
+  const d=pd(selDate),wn=weekNo(selDate);
   const name=selDate===today()?'오늘':selDate===shift(today(),1)?'내일':selDate===shift(today(),-1)?'어제':'';
-  const wn=weekNo(selDate);
-  let h=`<div class="pday"><b>${d.getMonth()+1}월 ${d.getDate()}일</b>
-      <span>${WD[d.getDay()]}요일 · ${wn.m}월 ${wn.n}주차${name?' · '+name:''}</span>
-      <em>남은 ${left.length} · 완료 ${dn.length}</em></div>`;
-  h+=schPanelHtml(selDate);
-  if(od.length&&selDate===today()){
-    h+=`<div class="band"><h2 style="color:var(--alert);">기한이 지난 일</h2><span class="n">${od.length}</span>
-      <span class="act"><button class="ghost" onclick="pullAll()">전부 오늘로</button></span></div>`
-      +od.map(t=>itemHtml({kind:'t',id:t.id,title:t.title,tag:t.tag,when:t.when,key:t.key,done:false,date:t.date},{})).join('');
-  }
-  h+=`<div class="band"><h2>할 일</h2><span class="n">${left.length}</span></div>`;
-  h+= left.length?left.map(i=>itemHtml(i,{drag:true})).join('')
-    :`<div class="blank">비어 있습니다. 아래에 적으면 이 날로 들어갑니다.</div>`;
-  if(dn.length)h+=`<div class="band"><h2>끝낸 일</h2><span class="n">${dn.length}</span></div>`+dn.map(i=>itemHtml(i,{})).join('');
-  document.getElementById('panel').innerHTML=h+'<div style="height:8px;"></div>';
+  const body=schPanelHtml(selDate);
+  document.getElementById('panel').innerHTML=`<div class="pday"><b>${d.getMonth()+1}월 ${d.getDate()}일</b>
+      <span>${WD[d.getDay()]}요일 · ${wn.m}월 ${wn.n}주차${name?' · '+name:''}</span></div>`
+    +(body||'<div class="blank">이 날은 일정이 없어요. 위쪽 "+ 일정 추가"로 넣을 수 있어요.</div>')+'<div style="height:8px;"></div>';
 }
 
 /* ── 주간 보드 ── */
@@ -1204,7 +1176,7 @@ function weekOf(base){
 window.weekMove=function(n){ selDate = n===0 ? today() : shift(selDate,n); pick(selDate); }
 function render(){renderHead();renderSchBar();renderCal();renderPanel();renderAhead();}
 window.pick=function(ds){
-  selDate=ds;document.getElementById('q-date').value=ds;
+  selDate=ds;
   const d=pd(ds);
   if(d.getMonth()!==calCur.getMonth()||d.getFullYear()!==calCur.getFullYear())calCur=new Date(d.getFullYear(),d.getMonth(),1);
   render();
@@ -1317,7 +1289,7 @@ function note(m){const n=document.getElementById('note');n.textContent=m;n.class
   clearTimeout(n._h);n._h=setTimeout(()=>n.classList.remove('on'),1500);}
 function fillSelects(){
   const o=TAGS.map(x=>`<option>${esc(x)}</option>`).join('');
-  document.getElementById('q-tag').innerHTML=o;document.getElementById('rt-tag').innerHTML=o;
+  const rt=document.getElementById('rt-tag');if(rt)rt.innerHTML=o;
 }
 
 /* ═════════ 일정 달력: 월간일정 시트 + 근태·출장관리(휴가·초과·출장) — 보기 전용 ═════════ */
@@ -1325,7 +1297,7 @@ const SCH_URL='sched-sheet-url',SCH_KEY='sched-sheet-key',SCH_LINK='sched-sheet-
 const lsG=k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}};
 const lsS=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k);}catch(e){}};
 let SCH=null,schAt=0,schState='',schBusy=false;
-const SCH_CATS=[['cs','상담소'],['pr','홍보단'],['mt','출장·회의'],['etc','기타'],['lv','휴가'],['ot','초과'],['todo','할 일']];
+const SCH_CATS=[['cs','상담소'],['pr','홍보단'],['mt','출장·회의'],['etc','기타'],['lv','휴가'],['ot','초과']];
 let schF=(()=>{try{return Object.assign({cs:1,pr:1,mt:1,etc:1,lv:1,ot:1,todo:1},JSON.parse(lsG(SCH_F)||'{}'));}catch(e){return {cs:1,pr:1,mt:1,etc:1,lv:1,ot:1,todo:1};}})();
 const TRIP=()=>window.TRIPSHEET||null;
 const ST_CLS={'계획중':'s-plan','예정':'s-due','확정':'s-ok','완료':'s-done','취소':'s-cancel'};
@@ -1373,11 +1345,12 @@ function miniCard(it){
 }
 function renderAhead(){
   const days=weekOf(selDate),wn=weekNo(days[0]);
-  const show=days.filter((ds,i)=>i<5||schOn(ds).length||tripsOn(ds).length);
+  const live=ds=>schOn(ds).filter(x=>x.st!=='취소');
+  const show=days.filter((ds,i)=>i<5||live(ds).length||tripsOn(ds).length);
   document.getElementById('wkrange').textContent=`${wn.m}월 ${wn.n}주차 · ${Number(days[0].slice(5,7))}/${Number(days[0].slice(8))} ~ ${Number(days[6].slice(5,7))}/${Number(days[6].slice(8))}`;
   document.getElementById('ahead').style.gridTemplateColumns=`repeat(${show.length},minmax(170px,1fr))`;
   document.getElementById('ahead').innerHTML=show.map(ds=>{
-    const d=pd(ds),its=schOn(ds),tr=tripsOn(ds);
+    const d=pd(ds),its=live(ds),tr=tripsOn(ds);
     return `<div class="wcol ${ds===today()?'now':''} ${ds===selDate?'sel':''}">
       <div class="wtop" onclick="pickCell('${ds}')">${d.getDate()}<small>(${WD[d.getDay()]})</small></div>
       <div class="wbody">${its.map(miniCard).join('')}
@@ -1457,8 +1430,8 @@ function schOn(ds,all){
   }
   const T=TRIP();
   if(T){
-    (T.leaves||[]).forEach(l=>{ if(l.date!==ds||!ok('lv'))return; const due=/예정|신청/.test(l.deduct);
-      out.push({src:'lv',k:'lv',st:due?'예정':'완료',cls:due?'s-due':'s-done',label:`[휴가] ${l.kind}${l.kind!=='연차'&&l.time?' '+l.time:''}`,d:l}); });
+    (T.leaves||[]).forEach(l=>{ if(l.date!==ds||!ok('lv'))return; const due=/예정|신청/.test(l.deduct),cx=/취소/.test(l.deduct);
+      out.push({src:'lv',k:'lv',st:cx?'취소':due?'예정':'완료',cls:cx?'s-cancel':due?'s-due':'s-done',label:`[휴가] ${l.kind}${l.kind!=='연차'&&l.time?' '+l.time:''}`,d:l}); });
     (T.overtime||[]).forEach(o=>{ if(o.date!==ds||!ok('ot'))return;
       out.push({src:'ov',k:'ot',st:'',cls:'s-kt',label:`[초과] ${o.start}~${o.end}`,d:o}); });
   }
@@ -1534,7 +1507,8 @@ function evCard(it){
 }
 function schPanelHtml(ds){
   let h='';
-  const its=schOn(ds,true),ev=its.filter(i=>i.src==='ev'||i.src==='ot'),kt=its.filter(i=>i.src==='lv'||i.src==='ov');
+  const all=schOn(ds,true),cx=all.filter(i=>i.st==='취소'),its=all.filter(i=>i.st!=='취소');
+  const ev=its.filter(i=>i.src==='ev'||i.src==='ot'),kt=its.filter(i=>i.src==='lv'||i.src==='ov');
   if(ev.length)h+=`<div class="band"><h2>일정</h2><span class="n">${ev.length}</span></div><div class="evgrid">`+ev.map(evCard).join('')+'</div>';
   const tr=tripsOn(ds),w=tripWarn(ds);
   if(tr.length||w.length){
@@ -1550,6 +1524,7 @@ function schPanelHtml(ds){
       ?`<div class="trow"><b>${esc(d.kind)}</b> <span class="tm">${esc(d.time)}</span> ${d.days?d.days+'일':''} <span class="evs ${i.cls}">${esc(d.deduct||'')}</span>${d.memo?`<div class="tp">${esc(d.memo)}</div>`:''}</div>`
       :`<div class="trow"><b>초과근무</b> <span class="tm">${esc(d.start)}~${esc(d.end)}</span> 신청 ${d.req}H · 인정 ${d.ok}H</div>`;}).join('');
   }
+  if(cx.length)h+=`<details class="cxd"><summary>취소 ${cx.length}건</summary>${cx.map(i=>`<div class="trow"><s>${esc(i.label)}</s><button class="evlink" style="padding:0;margin-left:auto" onclick="schOpen('${i.src}',${i.d.row})">시트 ↗</button></div>`).join('')}</details>`;
   return h;
 }
 
@@ -1568,11 +1543,11 @@ document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'&&lsG(SCH_URL)&&Date.now()-schAt>30000)loadSch(false);
 });
 document.querySelectorAll('.veil').forEach(v=>v.addEventListener('click',function(e){if(e.target===this)closeAll();}));
-load();fillSelects();document.getElementById('q-date').value=selDate;render();
-if(API){pull();}else{ready=true;badge('', '이 브라우저에만 저장');}
+load();fillSelects();render();
+ready=true;
 loadSch(false);
 window.todoBoot=function(){ if(selDate!==today()){ } render(); };
-window.addEventListener('beforeunload',e=>{if(dirty||pushing){e.preventDefault();e.returnValue='';}});
+
 
 </script>
 
