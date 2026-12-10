@@ -1495,9 +1495,8 @@ function evCard(it){
     add('담당',[esc(e.manager).replace(/\n/g,' '),esc(e.mphone)].filter(Boolean).join(' '));
     add('출장자',esc(e.travelers)+(e.sent?' <span class="evtag">출장 보냄</span>':''));
     add('메모',nl(e.memo));
-    add('비고',nl(e.note));
   }else{
-    add('시간',esc(e.time)); add('세부',nl(e.memo)); add('비고',nl(e.note));
+    add('시간',esc(e.time)); add('세부',nl(e.memo));
   }
   return `<div class="ev ${it.cls}">
     <div class="evh"><span class="evc c-${it.k}">${esc(x?(e.cat+(e.no?' '+e.no+'회':'')):e.cat)}</span>
