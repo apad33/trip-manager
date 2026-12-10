@@ -354,6 +354,8 @@ table th,table td{font-size:13px;}
 #app-todo .wc b{display:block;font-size:13px;font-weight:700;margin:2px 0;}
 #app-todo .wc .k{color:var(--ink3);}
 #app-todo .wch{font-size:11px;padding:0 7px;border-radius:9px;display:inline-block;text-decoration:none!important;}
+#app-todo .wc2{white-space:pre-line;font-size:12.5px;line-height:1.5;padding:6px 8px;border-radius:6px;cursor:pointer;word-break:keep-all;}
+#app-todo .wc2.s-plan{border:1px dashed #A9A79F;}
 #app-todo .wtr{font-size:11.5px;color:#3C3489;background:#EEEDFE;border-radius:6px;padding:3px 6px;}
 @media(max-width:760px){.bd-hero,.td-two{grid-template-columns:1fr;}.sb-row{grid-template-columns:minmax(0,1fr) 54px 92px;}.sb-row .sb-bar{grid-column:1/-1;order:3;}.bd-big{font-size:26px;}}
 </style>
@@ -1114,7 +1116,7 @@ function renderCal(){
     cells+=c.slice(r*7,r*7+7).map(ds=>{
       if(!ds)return'<div class="cell pad"></div>';
       const its=schF.todo?itemsOn(ds):[],left=its.filter(x=>!x.done).length,dw=pd(ds).getDay();
-      const late=ds<today()&&left>0,sc=schOn(ds),tr=tripsOn(ds),w=tripWarn(ds);
+      const late=ds<today()&&left>0,sc=weekItems(ds,true),tr=tripsOn(ds),w=tripWarn(ds);
       const pills=[...sc.map(x=>`<div class="pill ${x.cls}">${esc(x.label)}</div>`),
         ...its.map(x=>`<div class="pill todo ${x.done?'off':late?'late':''}">· ${esc(x.title)}</div>`)];
       return `<button class="cell ${ds===today()?'now':''} ${ds===selDate?'sel':''}" onclick="pickCell('${ds}')">
@@ -1343,9 +1345,39 @@ function miniCard(it){
   return `<div class="wc ${it.cls}" onclick="pickCell('${e.date}')"><span class="wch ${it.cls}">${esc(x?shortCat(e.cat)+(e.no?' '+e.no:''):e.cat)}${it.st?' · '+esc(it.st):''}</span>
     <b>${esc(e.title||e.cat)}</b>${lines.join('<br>')}</div>`;
 }
+/* 시트 [달력표시]와 같은 모양: 같은 날·같은 행사명(장소)·같은 시간의 상담소+홍보단은 한 칸으로 합침 */
+function weekItems(ds,withCancel){
+  const its=schOn(ds).filter(x=>withCancel||x.st!=='취소'),out=[];
+  const key=e=>[e.date,e.title||e.place,e.time].join('|');
+  const evs=its.filter(x=>x.src==='ev'),used=new Set();
+  evs.forEach(x=>{
+    if(used.has(x))return;
+    const e=x.d,isCs=/상담/.test(e.cat),isPr=/홍보/.test(e.cat);
+    const pair=(isCs||isPr)?evs.find(y=>y!==x&&!used.has(y)&&key(y.d)===key(e)&&(y.st==='취소')===(x.st==='취소')&&(isCs?/홍보/.test(y.d.cat):/상담/.test(y.d.cat))):null;
+    if(pair)used.add(pair);used.add(x);
+    const cs=isCs?x:pair&&/상담/.test(pair.d.cat)?pair:null,pr=isPr?x:pair&&/홍보/.test(pair.d.cat)?pair:null;
+    const main=cs||x,m=main.d,lb=m.title||m.place;
+    const tag=[cs?'상담'+(cs.d.no||''):'',pr?'홍보'+(pr.d.no||''):''].filter(Boolean).join('·')||shortCat(m.cat);
+    const lines=[`[${tag}] ${lb}`];
+    if(m.place&&m.place!==lb)lines.push('장소: '+m.place.replace(/\s*\n\s*/g,' '));
+    if(m.time)lines.push(m.time);
+    const t=[];if(m.teacher&&m.teacher!=='-')t.push('강사: '+splitPeople(m.teacher).join(', '));
+    const ppl=(cs&&cs.d.people)||(pr&&pr.d.people)||m.people;if(ppl)t.push(ppl+'명');
+    if(m.status==='계획중')t.push('계획중');
+    if(t.length)lines.push(t.join(' · '));
+    out.push({cls:main.cls,date:ds,text:lines.join('\n'),label:lines[0]});
+  });
+  its.filter(x=>x.src!=='ev').forEach(x=>{
+    const e=x.d,lines=[x.label];
+    if(x.src==='ot'&&e.time)lines.push(e.time);
+    if(x.src==='lv'&&e.time&&e.kind==='연차')lines.push(e.time);
+    out.push({cls:x.cls,date:ds,text:lines.join('\n'),label:x.label});
+  });
+  return out;
+}
 function renderAhead(){
   const days=weekOf(selDate),wn=weekNo(days[0]);
-  const live=ds=>schOn(ds).filter(x=>x.st!=='취소');
+  const live=ds=>weekItems(ds);
   const show=days.filter((ds,i)=>i<5||live(ds).length||tripsOn(ds).length);
   document.getElementById('wkrange').textContent=`${wn.m}월 ${wn.n}주차 · ${Number(days[0].slice(5,7))}/${Number(days[0].slice(8))} ~ ${Number(days[6].slice(5,7))}/${Number(days[6].slice(8))}`;
   document.getElementById('ahead').style.gridTemplateColumns=`repeat(${show.length},minmax(170px,1fr))`;
@@ -1353,7 +1385,7 @@ function renderAhead(){
     const d=pd(ds),its=live(ds),tr=tripsOn(ds);
     return `<div class="wcol ${ds===today()?'now':''} ${ds===selDate?'sel':''}">
       <div class="wtop" onclick="pickCell('${ds}')">${d.getDate()}<small>(${WD[d.getDay()]})</small></div>
-      <div class="wbody">${its.map(miniCard).join('')}
+      <div class="wbody">${its.map(x=>`<div class="wc2 ${x.cls}" onclick="pickCell('${x.date}')">${esc(x.text)}</div>`).join('')}
         ${tr.map(t=>`<div class="wtr">✈ ${esc(t.person)} ${esc(t.time||'')} · ${won(t.total)}원 ${esc(t.pay)}</div>`).join('')}
         ${its.length||tr.length?'':'<div class="wnone">일정 없음</div>'}</div></div>`;
   }).join('');
