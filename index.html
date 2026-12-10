@@ -1238,7 +1238,7 @@ function catKey(cat){
   if(/출장|회의/.test(cat))return 'mt';
   return 'etc';
 }
-function shortCat(cat){return /상담/.test(cat)?'상담':/홍보/.test(cat)?'홍보':/출장|회의/.test(cat)?'출장':(cat||'일정');}
+function shortCat(cat){return /상담/.test(cat)?'상담':/홍보/.test(cat)?'홍보':/출장|회의/.test(cat)?'회의':(cat||'일정');}
 function splitPeople(s){return String(s||'').split(/[,，、\/\n]+/).map(x=>x.trim()).filter(Boolean);}
 
 /* 그날의 시트 항목 (필터 적용) */
@@ -1248,7 +1248,7 @@ function schOn(ds,all){
     SCH.events.forEach(e=>{ if(e.date!==ds)return; const k=catKey(e.cat); if(!ok(k))return;
       out.push({src:'ev',k,st:e.status,cls:ST_CLS[e.status]||'s-none',label:`[${shortCat(e.cat)}${e.no||''}] ${e.title||e.cat}`,d:e}); });
     SCH.others.forEach(o=>{ if(o.date!==ds||o.cat==='근태')return;
-      if(/출장/.test(o.cat)&&/출장/.test(o.title))return;   // 출장은 근태·출장관리 [출장] 탭에서만 const k=catKey(o.cat); if(!ok(k))return;
+      /* 출장은 근태·출장관리 [출장] 탭에서만 */ if(/출장/.test(o.cat)&&/출장/.test(o.title))return; const k=catKey(o.cat); if(!ok(k))return;
       out.push({src:'ot',k,st:o.status,cls:ST_CLS[o.status]||'s-none',label:`[${shortCat(o.cat)}] ${o.title}`,d:o}); });
   }
   const T=TRIP();
