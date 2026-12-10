@@ -1702,7 +1702,7 @@ function renderSchBar(){
     :schState==='err'?'<span class="sync err" onclick="schReload()">일정 불러오기 실패 — 다시</span>'
     :schAt?`<span class="sync on" onclick="schReload()" title="눌러서 다시 불러오기">월간일정 ${new Date(schAt).getHours()}:${String(new Date(schAt).getMinutes()).padStart(2,'0')}</span>`:'';
   el.innerHTML=`<div class="schips">${SCH_CATS.map(([k,n])=>`<button class="schip c-${k} ${schF[k]?'on':''}" onclick="schToggle('${k}')">${n}</button>`).join('')}</div>
-    <div class="sstat">${st}${T?'':'<span class="sync" title="출장 관리 → 설정에서 근태·출장관리 시트를 연결하면 휴가·초과근무·출장이 보여요">근태 시트 미연결</span>'}
+    <div class="sstat">${st}${T?(Array.isArray(T.leaves)?`<span class="sync on" title="근태·출장관리 시트">근태 ${(T.leaves||[]).length+(T.overtime||[]).length}건</span>`:'<span class="sync err" title="근태·출장관리 Apps Script가 예전 버전이에요. 새 버전으로 배포해 주세요">근태: 예전 스크립트</span>'):'<span class="sync err" title="출장 관리 → 설정에서 근태·출장관리 시트를 연결하면 휴가·초과근무가 보여요">근태 시트 미연결</span>'}
     ${linked?'<button class="add" style="padding:6px 13px;font-size:12.5px" onclick="openSchAdd()">+ 일정 추가</button>':''}${lsG(SCH_LINK)?'<button class="ghost" onclick="schOpen()">📗 월간일정 시트</button>':''}</div>`;
 }
 window.schToggle=function(k){schF[k]=schF[k]?0:1;lsS(SCH_F,JSON.stringify(schF));render();};
@@ -3872,8 +3872,9 @@ function watchLinks(uid){
     linkUnsub=onSnapshot(doc(db,'users',uid,'data','sheetlinks'),snap=>{
       const r=snap.exists()?snap.data():null,loc=localLinks();
       if(!r){ if(Object.values(loc).some(x=>x.url))saveLinksRemote(); linkReady=true; return; }  // 처음: 이 기기 연결을 계정에 올림
+      let push=false;
       Object.entries(LINK_KEYS).forEach(([k,[u,s]])=>{
-        if(!r[k]||typeof r[k]!=='object')return;
+        if(!r[k]||typeof r[k]!=='object'||!r[k].url){ if(loc[k].url)push=true; return; }   // 계정에 비어 있으면 이 기기 연결을 지우지 않고 올림
         const R=r[k];
         if((R.url||'')===loc[k].url&&(R.key||'')===loc[k].key)return;
         lsSet(u,R.url||'');lsSet(s,R.key||'');
@@ -3881,6 +3882,7 @@ function watchLinks(uid){
         if(k==='trip'){ if(R.url)loadTripSheet(false); }
         if(k==='sched'&&window.schReloadQuiet)window.schReloadQuiet();
       });
+      if(push)saveLinksRemote();
       {const a=document.getElementById('bsh-url'),b=document.getElementById('bsh-key'),c=document.getElementById('tsh-url'),d=document.getElementById('tsh-key');
        if(a)a.value=lsGet(BSH_URL);if(b)b.value=lsGet(BSH_KEY);if(c)c.value=lsGet(TSH_URL);if(d)d.value=lsGet(TSH_KEY);}
       linkReady=true;
