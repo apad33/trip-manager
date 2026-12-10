@@ -298,6 +298,63 @@ table.tc .r{text-align:right}table.tc small{font-weight:400;color:var(--text3)}
   .mb-row span{font-size:11px;color:var(--text2)}.mb-row b{font-size:15px;font-weight:700}.mb-row small{font-size:10.5px;color:var(--text3)}
   .mp{grid-template-columns:1fr}
 }
+
+/* ── F. 가독성 · 새 대시보드 · 주간 보기 ── */
+:root{--text2:#56514B;--text3:#857F78;}
+body{font-size:15px;}
+#app-todo{--ink2:#48524C;--ink3:#7B837E;font-size:15px;}
+[style*="font-size:10px"]{font-size:11.5px!important;}
+[style*="font-size:11px"]{font-size:12px!important;}
+[style*="font-size:12px"]{font-size:13px!important;}
+.sub-tab{font-size:14px;}.mc-lbl{font-size:13px;}.mc-sub{font-size:12px;}.badge{font-size:12px;}
+table th,table td{font-size:13px;}
+#app-todo .pill{font-size:12px;line-height:1.45;}#app-todo .cell .d{font-size:12.5px;}#app-todo .dow{font-size:12px;}
+#app-todo .tag{font-size:12px;}#app-todo .calcap{font-size:13px;}#app-todo .calcap .msum{font-size:12.5px;}
+#app-todo .ev dl{font-size:13px;}#app-todo .schip{font-size:13px;}
+.acnt{display:inline-block;min-width:18px;padding:0 6px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:17px;text-align:center;margin-left:2px;}
+.bd-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;}
+.bd-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;}
+.bd-l{font-size:13px;color:var(--text2);}.bd-l small{font-size:11.5px;color:var(--text3);margin-left:4px;}
+.bd-big{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:2px 0;}
+.bd-gauge{height:16px;border-radius:8px;background:var(--surface2);overflow:hidden;display:flex;margin:10px 0 8px;}
+.bd-gauge i{display:block;height:100%;}
+.bd-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--text2);}
+.bd-leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;}
+.bd-kp{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;}
+.bd-kp>div{display:flex;flex-direction:column;}
+.bd-kp span{font-size:12.5px;color:var(--text2);}.bd-kp b{font-size:18px;font-weight:700;}.bd-kp small{font-size:11.5px;color:var(--text3);}
+.bd-click{cursor:pointer;border-radius:10px;}.bd-click:hover{background:var(--surface2);}
+.sec-h{font-weight:400;font-size:12px;color:var(--text3);margin-left:6px;}
+.sb-list{padding:10px 16px;}
+.sb-row{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) 64px 104px;gap:12px;align-items:center;padding:6px 0;font-size:13px;border-top:1px solid var(--border);}
+.sb-row:first-child{border-top:none;}
+.sb-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sb-bar{height:11px;border-radius:6px;background:var(--surface2);overflow:hidden;display:flex;}.sb-bar i{display:block;height:100%;}
+.sb-p{text-align:right;font-weight:600;}.sb-p small{font-weight:400;color:var(--amber);margin-left:2px;font-size:11px;}
+.sb-r{text-align:right;color:var(--text2);font-size:12.5px;}
+.sb-list details summary{cursor:pointer;font-size:12.5px;color:var(--blue);padding:8px 0 2px;}
+.bd-mon{display:flex;align-items:flex-end;gap:8px;height:170px;padding-top:4px;}
+.bd-mon>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--text2);min-width:0;}
+.bd-mon em{font-style:normal;font-size:11px;color:var(--text3);white-space:nowrap;}
+.bd-mon span{width:100%;max-width:46px;border-radius:5px 5px 0 0;background:#378ADD;}
+.bd-mon span.stk{display:flex;flex-direction:column;overflow:hidden;background:none;}.bd-mon span.stk i{display:block;width:100%;}
+.bd-more{margin-top:14px;}.bd-more summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--text2);padding:6px 2px;}
+.td-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.td-h{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:6px;}
+.td-r{display:flex;gap:10px;align-items:baseline;font-size:13px;padding:6px 0;border-top:1px solid var(--border);}
+.td-r b{margin-left:auto;font-weight:600;white-space:nowrap;}.td-m{color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.td-bz{display:grid;grid-template-columns:80px 1fr 40px;gap:8px;align-items:center;font-size:13px;padding:4px 0;}
+#app-todo .evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;}
+#app-todo .evgrid .ev{margin:0;}
+#app-todo .wboard{grid-template-columns:repeat(5,minmax(170px,1fr));}
+#app-todo .wbody{display:flex;flex-direction:column;gap:6px;min-height:120px;}
+#app-todo .wc{border:1px solid var(--line);border-left-width:3px;border-radius:0 8px 8px 0;padding:6px 8px;font-size:12px;line-height:1.5;cursor:pointer;background:var(--card)!important;color:var(--ink)!important;text-decoration:none!important;}
+#app-todo .wc.s-done{border-left-color:#639922;}#app-todo .wc.s-ok{border-left-color:#EF9F27;}#app-todo .wc.s-due{border-left-color:#378ADD;}#app-todo .wc.s-plan{border-left:3px dashed #A9A79F!important;}#app-todo .wc.s-cancel{border-left-color:#B4B2A9;}#app-todo .wc.s-cancel b{text-decoration:line-through;color:var(--ink3);}#app-todo .wc.s-k,#app-todo .wc.s-kt,#app-todo .wc.s-none{border-left-color:#888780;}
+#app-todo .wc b{display:block;font-size:13px;font-weight:700;margin:2px 0;}
+#app-todo .wc .k{color:var(--ink3);}
+#app-todo .wch{font-size:11px;padding:0 7px;border-radius:9px;display:inline-block;text-decoration:none!important;}
+#app-todo .wtr{font-size:11.5px;color:#3C3489;background:#EEEDFE;border-radius:6px;padding:3px 6px;}
+@media(max-width:760px){.bd-hero,.td-two{grid-template-columns:1fr;}.sb-row{grid-template-columns:minmax(0,1fr) 54px 92px;}.sb-row .sb-bar{grid-column:1/-1;order:3;}.bd-big{font-size:26px;}}
 </style>
 </head>
 <body>
@@ -337,13 +394,13 @@ table.tc .r{text-align:right}table.tc small{font-weight:400;color:var(--text3)}
 
   <!-- 앱 탭 -->
   <div class="app-tabs">
-    <button class="app-tab on" onclick="switchApp('trip')">💼 출장 관리</button>
+    <button class="app-tab on" onclick="switchApp('todo')">📅 일정관리</button>
     <button class="app-tab" onclick="switchApp('budget')">💰 예산 관리</button>
-    <button class="app-tab" onclick="switchApp('todo')">📅 일정·할 일</button>
+    <button class="app-tab" onclick="switchApp('trip')">💼 출장 관리</button>
   </div>
 
   <!-- ===== 출장 관리 ===== -->
-  <div id="app-trip">
+  <div id="app-trip" style="display:none;">
     <div class="sub-tabs">
       <button class="sub-tab on" onclick="goTrip('dash')">📊 대시보드</button>
       <button class="sub-tab" onclick="goTrip('monthly')">📅 월별 합계</button>
@@ -364,9 +421,9 @@ table.tc .r{text-align:right}table.tc small{font-weight:400;color:var(--text3)}
       <div id="tp-dash" class="pane on">
         <div id="d-banner"></div>
         <div class="metric-row" id="d-metrics"></div>
-        <div class="sec">내 사업 예산 현황</div>
+        <div class="sec">월별 출장비</div>
         <div id="d-mybiz"></div>
-        <div class="sec" style="margin-top:20px;">미정산 출장</div>
+        <div class="sec" style="margin-top:20px;">미지급 · 사업비 · 다가오는 출장</div>
         <div id="d-pend"></div>
       </div>
       <div id="tp-monthly" class="pane">
@@ -528,9 +585,8 @@ table.tc .r{text-align:right}table.tc small{font-weight:400;color:var(--text3)}
     <div class="sub-tabs">
       <button class="sub-tab on" onclick="goBudget('dash')">📊 대시보드</button>
       <button class="sub-tab" onclick="goBudget('list')">📋 지출 목록</button>
-      <button class="sub-tab" onclick="goBudget('monthly')">📅 월별 현황</button>
+      <button class="sub-tab" id="bt-alert" onclick="goBudget('alert')">⚠ 확인 필요</button>
       <button class="sub-tab" onclick="goBudget('income')">💰 수입 기록</button>
-      <button class="sub-tab" onclick="goBudget('check')">💳 잔액 대사</button>
       <button class="sub-tab" onclick="goBudget('rev')">🔁 예산 변경</button>
       <button class="sub-tab" onclick="goBudget('setup')">⚙️ 예산 설정</button>
       <button class="sub-tab" onclick="openBudgetSheet()" style="margin-left:auto;color:#1a7a43;font-weight:700;">📗 구글시트 열기</button>
@@ -546,11 +602,11 @@ table.tc .r{text-align:right}table.tc small{font-weight:400;color:var(--text3)}
       </div>
 
       <div id="bp-dash" class="pane on">
-        <div id="b-mobile"></div>
-        <div class="metric-row" id="b-dash-metrics"></div>
-        <div id="b-dash-extra"></div>
-        <div class="sec">예산과목별 현황</div>
-        <div id="b-budget-items"></div>
+        <div id="bd-new"></div>
+      </div>
+      <div id="bp-alert" class="pane">
+        <div style="font-size:12.5px;color:var(--text2);margin-bottom:10px;">시트 연동 중이면 항목을 눌러 시트의 그 줄로 갈 수 있어요.</div>
+        <div id="ba-list"></div>
       </div>
 
       <div id="bp-list" class="pane">
@@ -741,7 +797,7 @@ table.tc .r{text-align:right}table.tc small{font-weight:400;color:var(--text3)}
   <div id="modal-inner"></div>
 </div>
 
-  <div id="app-todo" style="display:none;">
+  <div id="app-todo">
 <div class="shell">
   <div class="head">
     <span class="mo" id="h-mo"></span><span class="yr" id="h-yr"></span>
@@ -761,18 +817,18 @@ table.tc .r{text-align:right}table.tc small{font-weight:400;color:var(--text3)}
 
   <div id="schbar"></div>
   <div id="calbox"></div>
+  <div class="ahead">
+    <div class="band" style="padding-top:0;"><h2>일정 주간 보기</h2><span class="n" id="wkrange"></span>
+      <span class="act" style="display:flex;gap:5px;">
+        <button class="ghost" onclick="weekMove(-7)">◀ 지난주</button>
+        <button class="ghost" onclick="weekMove(0)">이번주</button>
+        <button class="ghost" onclick="weekMove(7)">다음주 ▶</button></span></div>
+    <div class="wscroll"><div class="wboard" id="ahead"></div></div>
+  </div>
   <div class="board">
     <div class="panel" id="panel"></div>
   </div>
 
-  <div class="ahead">
-    <div class="band" style="padding-top:0;"><h2>주간 현황</h2><span class="n" id="wkrange"></span>
-      <span class="act" style="display:flex;gap:5px;">
-        <button class="ghost" onclick="weekMove(-7)">지난주</button>
-        <button class="ghost" onclick="weekMove(0)">이번주</button>
-        <button class="ghost" onclick="weekMove(7)">다음주</button></span></div>
-    <div class="wscroll"><div class="wboard" id="ahead"></div></div>
-  </div>
 </div>
 
 <div class="dock">
@@ -1146,28 +1202,6 @@ function weekOf(base){
   return Array.from({length:7},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return ymd(x);});
 }
 window.weekMove=function(n){ selDate = n===0 ? today() : shift(selDate,n); pick(selDate); }
-function renderAhead(){
-  const days=weekOf(selDate);
-  const a=pd(days[0]),b=pd(days[6]);
-  document.getElementById('wkrange').textContent=
-    `${a.getMonth()+1}/${a.getDate()} ~ ${b.getMonth()+1}/${b.getDate()}`;
-  document.getElementById('ahead').innerHTML=days.map(ds=>{
-    const its=schF.todo?itemsOn(ds):[],dn=its.filter(x=>x.done).length;
-    const p=its.length?Math.round(dn/its.length*100):0;
-    const d=pd(ds),late=ds<today();
-    return `<div class="wcol ${ds===today()?'now':''} ${ds===selDate?'sel':''}">
-      <div class="wtop" onclick="pick('${ds}')">${d.getDate()}<small>(${WD[d.getDay()]})</small></div>
-      <div class="wbar ${p===100&&its.length?'full':''}"><span>${its.length?p+'%':'—'}</span>
-        <div class="trk"><i style="width:${p}%"></i></div></div>
-      <div class="wbody">${schOn(ds).map(x=>`<div class="wsch ${x.cls}">${esc(x.label)}</div>`).join('')}${its.length?its.map(x=>`
-        <div class="wtask ${x.done?'off':late?'late':''}">
-          <button class="${x.done?'on':''}" onclick="tick('${x.kind}',${x.id},'${ds}')" aria-label="완료 표시">${x.done?'✓':''}</button>
-          <p>${esc(x.title)}</p>
-        </div>`).join(''):(schOn(ds).length?'':'<div class="wnone">없음</div>')}</div>
-    </div>`;
-  }).join('');
-}
-
 function render(){renderHead();renderSchBar();renderCal();renderPanel();renderAhead();}
 window.pick=function(ds){
   selDate=ds;document.getElementById('q-date').value=ds;
@@ -1319,6 +1353,80 @@ async function loadSch(manual){
 }
 window.schReload=()=>loadSch(true);
 window.schReloadQuiet=()=>{if(!lsG(SCH_URL)){SCH=null;schAt=0;schState='';render();}else loadSch(false);};
+
+/* ── F9. 일정 주간 보기 ── */
+function miniCard(it){
+  const e=it.d;
+  if(it.src==='lv')return `<div class="wc s-k"><span class="wch ${it.cls}">휴가 · ${esc(e.deduct||'')}</span><b>${esc(e.kind)}</b>${e.time?`<span class="k">${esc(e.time)}</span>`:''}</div>`;
+  if(it.src==='ov')return `<div class="wc s-k"><span class="wch s-kt">초과</span><b>${esc(e.start)}~${esc(e.end)}</b><span class="k">인정 ${e.ok}H</span></div>`;
+  const x=it.src==='ev',lines=[];
+  if(e.time)lines.push(`<span class="k">${esc(e.time)}</span>`);
+  if(x){
+    if(e.place&&e.place!==e.title)lines.push(esc(e.place));
+    const c=[e.content,e.people?e.people+'명':''].filter(Boolean).join(' · ');if(c)lines.push(esc(c));
+    if(e.teacher&&e.teacher!=='-')lines.push(`<span class="k">강사</span> ${esc(splitPeople(e.teacher).join(', '))}`);
+    if(e.manager)lines.push(`<span class="k">담당</span> ${esc(e.manager.replace(/\n/g,' '))}`);
+    if(e.travelers)lines.push(`<span class="k">출장</span> ${esc(e.travelers)}`);
+  }else if(e.memo)lines.push(nl(e.memo));
+  return `<div class="wc ${it.cls}" onclick="pickCell('${e.date}')"><span class="wch ${it.cls}">${esc(x?shortCat(e.cat)+(e.no?' '+e.no:''):e.cat)}${it.st?' · '+esc(it.st):''}</span>
+    <b>${esc(e.title||e.cat)}</b>${lines.join('<br>')}</div>`;
+}
+function renderAhead(){
+  const days=weekOf(selDate),wn=weekNo(days[0]);
+  const show=days.filter((ds,i)=>i<5||schOn(ds).length||tripsOn(ds).length);
+  document.getElementById('wkrange').textContent=`${wn.m}월 ${wn.n}주차 · ${Number(days[0].slice(5,7))}/${Number(days[0].slice(8))} ~ ${Number(days[6].slice(5,7))}/${Number(days[6].slice(8))}`;
+  document.getElementById('ahead').style.gridTemplateColumns=`repeat(${show.length},minmax(170px,1fr))`;
+  document.getElementById('ahead').innerHTML=show.map(ds=>{
+    const d=pd(ds),its=schOn(ds),tr=tripsOn(ds);
+    return `<div class="wcol ${ds===today()?'now':''} ${ds===selDate?'sel':''}">
+      <div class="wtop" onclick="pickCell('${ds}')">${d.getDate()}<small>(${WD[d.getDay()]})</small></div>
+      <div class="wbody">${its.map(miniCard).join('')}
+        ${tr.map(t=>`<div class="wtr">✈ ${esc(t.person)} ${esc(t.time||'')} · ${won(t.total)}원 ${esc(t.pay)}</div>`).join('')}
+        ${its.length||tr.length?'':'<div class="wnone">일정 없음</div>'}</div></div>`;
+  }).join('');
+}
+
+/* ── F8. 일정 바로 추가 (시트 [일정목록]·[기타일정] 맨 아래가 아니라 날짜 순서 자리에) ── */
+window.openSchAdd=function(){
+  if(!lsG(SCH_URL)){openLink();return;}
+  document.getElementById('v-edit-body').innerHTML=`
+    <h3>일정 추가</h3><p class="lede">월간일정 시트에 날짜 순서대로 한 줄 들어가요. 고치기·지우기는 시트에서 해 주세요.</p>
+    <div class="f"><label>날짜</label><input type="date" id="sa-date" value="${selDate}"></div>
+    <div class="f"><label>구분</label><select id="sa-cat" onchange="schAddCat()">${['상담소','홍보단','출장·회의','기타'].map(x=>`<option>${x}</option>`).join('')}</select></div>
+    <div class="f" id="sa-no-f"><label>회차</label><input type="number" id="sa-no" min="1"></div>
+    <div class="f"><label id="sa-title-l">행사명</label><input type="text" id="sa-title" placeholder="서산공고"></div>
+    <div class="f sa-ev"><label>장소</label><input type="text" id="sa-place"></div>
+    <div class="f"><label>시간</label><input type="text" id="sa-time" placeholder="10:00~12:00"></div>
+    <div class="f sa-ev"><label>내용</label><input type="text" id="sa-content"></div>
+    <div class="f sa-ev"><label>인원</label><input type="number" id="sa-people" min="0"></div>
+    <div class="f"><label>상태</label><select id="sa-status">${['계획중','예정','확정','완료'].map(x=>`<option ${x==='예정'?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div class="f sa-ev"><label>출장자 (쉼표로)</label><input type="text" id="sa-trav" placeholder="김새별"></div>
+    <div class="f"><label>세부메모</label><textarea id="sa-memo" rows="2"></textarea></div>
+    <div id="sa-err" style="color:var(--alert);font-size:12px;margin:-4px 0 10px;"></div>
+    <div style="display:flex;gap:7px;"><button class="add" id="sa-btn" onclick="schAddSave()">시트에 추가</button><button class="ghost" onclick="closeAll()">취소</button></div>`;
+  document.getElementById('v-edit').style.display='flex';schAddCat();
+};
+window.schAddCat=function(){
+  const c=document.getElementById('sa-cat').value,ev=c==='상담소'||c==='홍보단';
+  document.querySelectorAll('.sa-ev').forEach(x=>x.style.display=ev?'':'none');
+  document.getElementById('sa-no-f').style.display=ev?'':'none';
+  document.getElementById('sa-title-l').textContent=ev?'행사명':'내용';
+  if(ev&&SCH){const n=Math.max(0,...SCH.events.filter(e=>e.cat===c).map(e=>parseInt(e.no)||0));document.getElementById('sa-no').value=n+1;}
+};
+window.schAddSave=async function(){
+  const g=id=>(document.getElementById(id).value||'').trim(),err=document.getElementById('sa-err');
+  const d={date:g('sa-date'),cat:g('sa-cat'),no:g('sa-no'),title:g('sa-title'),place:g('sa-place'),time:g('sa-time'),content:g('sa-content'),
+    people:g('sa-people'),status:g('sa-status'),travelers:g('sa-trav'),memo:g('sa-memo')};
+  if(!d.date){err.textContent='날짜를 골라 주세요';return;}
+  if(!d.title){err.textContent=(d.cat==='상담소'||d.cat==='홍보단'?'행사명':'내용')+'을 적어 주세요';return;}
+  err.textContent='';const b=document.getElementById('sa-btn');b.disabled=true;b.textContent='넣는 중…';
+  try{
+    const res=await fetch(lsG(SCH_URL)+'?k='+encodeURIComponent(lsG(SCH_KEY))+'&action=add&d='+encodeURIComponent(JSON.stringify(d)));
+    const r=await res.json();if(r.error)throw new Error(r.error);
+    closeAll();note(`시트 ${r.tab} ${r.row}행에 넣었어요`);selDate=d.date;loadSch(false);
+  }catch(e){err.textContent='못 넣었어요: '+(e.message||e)+(String(e.message).includes('action')?'':' (Apps Script를 새 버전으로 배포했는지 확인해 주세요)');b.disabled=false;b.textContent='시트에 추가';}
+};
+
 window.pickCell=function(ds){pick(ds);const p=document.getElementById('panel');if(!p)return;
   const r=p.getBoundingClientRect();if(r.top>window.innerHeight-140&&p.scrollIntoView)p.scrollIntoView({behavior:'smooth',block:'start'});};
 window.schRender=()=>render();
@@ -1391,7 +1499,7 @@ function renderSchBar(){
     :schAt?`<span class="sync on" onclick="schReload()" title="눌러서 다시 불러오기">월간일정 ${new Date(schAt).getHours()}:${String(new Date(schAt).getMinutes()).padStart(2,'0')}</span>`:'';
   el.innerHTML=`<div class="schips">${SCH_CATS.map(([k,n])=>`<button class="schip c-${k} ${schF[k]?'on':''}" onclick="schToggle('${k}')">${n}</button>`).join('')}</div>
     <div class="sstat">${st}${T?'':'<span class="sync" title="출장 관리 → 설정에서 근태·출장관리 시트를 연결하면 휴가·초과근무·출장이 보여요">근태 시트 미연결</span>'}
-    ${lsG(SCH_LINK)?'<button class="ghost" onclick="schOpen()">📗 월간일정 시트</button>':''}</div>`;
+    ${linked?'<button class="add" style="padding:6px 13px;font-size:12.5px" onclick="openSchAdd()">+ 일정 추가</button>':''}${lsG(SCH_LINK)?'<button class="ghost" onclick="schOpen()">📗 월간일정 시트</button>':''}</div>`;
 }
 window.schToggle=function(k){schF[k]=schF[k]?0:1;lsS(SCH_F,JSON.stringify(schF));render();};
 window.schOpen=function(src,row){
@@ -1427,7 +1535,7 @@ function evCard(it){
 function schPanelHtml(ds){
   let h='';
   const its=schOn(ds,true),ev=its.filter(i=>i.src==='ev'||i.src==='ot'),kt=its.filter(i=>i.src==='lv'||i.src==='ov');
-  if(ev.length)h+=`<div class="band"><h2>일정</h2><span class="n">${ev.length}</span></div>`+ev.map(evCard).join('');
+  if(ev.length)h+=`<div class="band"><h2>일정</h2><span class="n">${ev.length}</span></div><div class="evgrid">`+ev.map(evCard).join('')+'</div>';
   const tr=tripsOn(ds),w=tripWarn(ds);
   if(tr.length||w.length){
     h+=`<div class="band"><h2>출장 기록</h2><span class="n">${tr.length}</span></div>`;
@@ -1634,7 +1742,7 @@ function setSyncStatus(t,txt){const el=document.getElementById('sync-status');el
 
 // ── 앱 전환 ──
 window.switchApp=function(app){
-  document.querySelectorAll('.app-tab').forEach((t,i)=>t.classList.toggle('on',['trip','budget','todo'][i]===app));
+  document.querySelectorAll('.app-tab').forEach((t,i)=>t.classList.toggle('on',['todo','budget','trip'][i]===app));
   document.getElementById('app-trip').style.display=app==='trip'?'block':'none';
   document.getElementById('app-budget').style.display=app==='budget'?'block':'none';
   document.getElementById('app-todo').style.display=app==='todo'?'block':'none';
@@ -2461,7 +2569,7 @@ window.renderBudgetMonthly=function(){
 
 window.goBudget=function(id){
   currentBudgetTab=id;
-  document.querySelectorAll('#app-budget .sub-tab').forEach((t,i)=>t.classList.toggle('on',['dash','list','monthly','income','check','rev','setup'][i]===id));
+  document.querySelectorAll('#app-budget .sub-tab').forEach((t,i)=>t.classList.toggle('on',['dash','list','alert','income','rev','setup'][i]===id));
   document.querySelectorAll('#app-budget .pane').forEach(p=>p.classList.remove('on'));
   const pane=document.getElementById('bp-'+id);
   if(pane)pane.classList.add('on');
@@ -2472,6 +2580,7 @@ window.goBudget=function(id){
   if(id==='check')renderBalanceCheck();
   if(id==='setup')renderBudgetSetup();
   if(id==='rev')renderRevision();
+  if(id==='alert'&&window.renderAlertTab)renderAlertTab();
 }
 
 /* ───── 업무지원시스템 잔액 대사 ───── */
@@ -3677,6 +3786,93 @@ function tripCompareHtml(){
     :'<div class="card" style="color:var(--text3)">시트에 [예산차수] 탭이 없어요.</div>'}
     <div style="font-size:12px;color:var(--text2);margin:6px 2px 0;">예산 금액은 시트 [예산차수] 탭의 가장 최근 '승인' 차수를 써요. 자세한 비교는 <a href="#" onclick="goBudget('rev');return false;">🔁 예산 변경</a> 탭에서 볼 수 있어요.</div>`;
 };}
+
+/* ═════════ F. 12/10 오후 수정: 예산 대시보드(누계) · 확인 필요 탭 · 출장 대시보드 ═════════ */
+const wonF=n=>Math.round(n||0).toLocaleString('ko-KR');
+const manF=n=>{const v=Math.round((n||0)/10000);return v>=1?v.toLocaleString('ko-KR')+'만':wonF(n);};
+
+window.updAlertCount=function(){
+  const b=document.getElementById('bt-alert');if(!b)return;
+  const n=checkList().length;b.innerHTML=`⚠ 확인 필요${n?` <span class="acnt">${n}</span>`:''}`;
+};
+window.renderAlertTab=function(){
+  const ck=checkList();
+  document.getElementById('ba-list').innerHTML=checkHtml(ck);
+  updAlertCount();
+};
+
+window.renderBudgetDash=function(){
+  const host=document.getElementById('bd-new');if(!host)return;
+  const T=BUDGET_TOTAL||0,spent=totalSpent(),planned=sumAmt(budgetExpenses.filter(isPlanned)),soon=sumAmt(budgetExpenses.filter(isSoon));
+  const real=T-spent-planned-soon,pc=v=>T?Math.max(0,v/T*100):0;
+  const ck=checkList(),P=moneyPlan(),nx=P.fx.find(x=>x.d>=P.td)||null;
+  /* 세목별 */
+  const subs=[];BUDGET_CATS.forEach(c=>c.subs.forEach(s=>{
+    const sp=subSpentOf(c.name,s.name),pe=sumAmt(budgetExpenses.filter(e=>e.cat===c.name&&e.subcat===s.name&&e.spend!=='지출완료'));
+    subs.push({name:s.name,b:s.budget||0,sp,pe});}));
+  subs.sort((a,b)=>b.b-a.b);
+  const subRow=s=>{const p=s.b?s.sp/s.b*100:(s.sp?100:0),q=s.b?s.pe/s.b*100:0,over=s.sp>s.b&&s.b>=0&&s.sp>0&&s.sp>s.b;
+    const w1=Math.min(100,p),w2=Math.max(0,Math.min(100-w1,q));
+    return `<div class="sb-row" title="예산 ${wonF(s.b)} · 지출 ${wonF(s.sp)} · 나갈 돈 ${wonF(s.pe)}">
+      <span class="sb-n">${escH(s.name)}</span>
+      <div class="sb-bar"><i style="width:${w1}%;background:${over?'#E24B4A':'#378ADD'}"></i><i style="width:${w2}%;background:#EF9F27"></i></div>
+      <span class="sb-p" style="${over||p+q>100?'color:var(--red)':''}">${Math.round(p)}%${q>=1?`<small>+${Math.round(q)}</small>`:''}</span>
+      <span class="sb-r">${wonF(s.b-s.sp-s.pe)}</span></div>`;};
+  /* 월별 */
+  const mon={};budgetExpenses.filter(e=>e.spend==='지출완료').forEach(e=>{const k=(e.spendDate||e.date||'').slice(0,7);if(k)mon[k]=(mon[k]||0)+(parseInt(e.amount)||0);});
+  const ks=Object.keys(mon).sort(),mx=Math.max(1,...ks.map(k=>mon[k]));
+  host.innerHTML=`
+  <div class="bd-hero">
+    <div class="bd-card bd-main">
+      <div class="bd-l">실제 남는 잔액 <small>올해 누계</small></div>
+      <div class="bd-big" style="color:${real<0?'var(--red)':'var(--green)'}">${wonF(real)}원</div>
+      <div class="bd-gauge"><i style="width:${pc(spent)}%;background:#378ADD"></i><i style="width:${pc(planned)}%;background:#EF9F27"></i><i style="width:${pc(soon)}%;background:#E24B4A"></i></div>
+      <div class="bd-leg"><span><b style="background:#378ADD"></b>지출완료 ${pc(spent).toFixed(1)}%</span><span><b style="background:#EF9F27"></b>지출예정 ${pc(planned).toFixed(1)}%</span><span><b style="background:#E24B4A"></b>곧 나갈 돈 ${pc(soon).toFixed(1)}%</span><span><b style="background:var(--surface2);border:1px solid var(--border2)"></b>남는 돈 ${Math.max(0,pc(real)).toFixed(1)}%</span></div>
+    </div>
+    <div class="bd-card bd-kp">
+      <div><span>총 예산</span><b>${wonF(T)}</b></div>
+      <div><span>지출완료</span><b style="color:var(--blue)">${wonF(spent)}</b><small>집행 ${pc(spent).toFixed(1)}%</small></div>
+      <div><span>나갈 돈</span><b style="color:var(--amber)">${wonF(planned+soon)}</b><small>예정 ${wonF(planned)} · 곧 ${wonF(soon)}</small></div>
+      <div class="bd-click" onclick="goBudget('alert')"><span>확인 필요</span><b style="color:${ck.some(x=>x.lv==='red')?'var(--red)':ck.length?'var(--amber)':'var(--green)'}">${ck.length}건 ↗</b><small>${nx?`다음 이체 ${P.mm}/${nx.d} ${escH(nx.t)}`:''}</small></div>
+    </div>
+  </div>
+  <div class="sec">세목별 집행 <span class="sec-h">파랑 지출완료 · 주황 나갈 돈 · 빨강 넘침 · 오른쪽 = 실제 남는 돈</span></div>
+  <div class="card sb-list">${subs.slice(0,8).map(subRow).join('')}
+    ${subs.length>8?`<details><summary>세목 ${subs.length-8}개 더 보기</summary>${subs.slice(8).map(subRow).join('')}</details>`:''}</div>
+  <div class="sec">월별 집행 <span class="sec-h">지출완료 · 지출일 기준</span></div>
+  <div class="card"><div class="bd-mon">${ks.length?ks.map(k=>`<div title="${+k.slice(5)}월 ${wonF(mon[k])}원"><em>${manF(mon[k])}</em><span style="height:${Math.max(2,mon[k]/mx*100)}%"></span>${+k.slice(5)}월</div>`).join(''):'<div style="color:var(--text3)">자료 없음</div>'}</div></div>
+  <details class="bd-more"><summary>이번 달 이체일 · 아직 안 나간 결의</summary><div class="card">${moneyHtml()}</div></details>
+  <details class="bd-more"><summary>출장비 대조 (출장 시트 ↔ 예산 출장여비)</summary><div class="card">${tripCompareHtml()}</div></details>`;
+  updAlertCount();
+};
+
+/* ── 출장 대시보드 ── */
+renderDash=function(){
+  const now=new Date(),ym=now.toISOString().slice(0,7),td=now.toISOString().slice(0,10);
+  const all=trips.filter(t=>t.status!=='excluded'),amt=t=>t.status==='done'?(t.settled||tTotal(t)):tTotal(t);
+  const tot=all.reduce((s,t)=>s+amt(t),0),unpaid=all.filter(t=>t.status==='pending'),uSum=unpaid.reduce((s,t)=>s+tTotal(t),0);
+  const thisM=all.filter(t=>(t.start||'').startsWith(ym));
+  const mon={};all.forEach(t=>{const k=(t.start||'').slice(0,7);if(!k)return;mon[k]=mon[k]||{p:0,u:0};mon[k][t.status==='done'?'p':'u']+=amt(t);});
+  const ks=Object.keys(mon).sort(),mx=Math.max(1,...ks.map(k=>mon[k].p+mon[k].u));
+  const um={};unpaid.forEach(t=>{const k=(t.start||'').slice(0,7);um[k]=um[k]||{n:0,s:0};um[k].n++;um[k].s+=tTotal(t);});
+  const bz={};all.forEach(t=>{const n=shortBiz(t.bizId)||'기타';bz[n]=(bz[n]||0)+amt(t);});
+  const bzs=Object.entries(bz).sort((a,b)=>b[1]-a[1]);
+  const up=trips.filter(t=>(t.start||'')>=td).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,6);
+  document.getElementById('d-banner').innerHTML='';
+  document.getElementById('d-metrics').innerHTML=`
+    <div class="mc"><div class="mc-lbl">올해 출장</div><div class="mc-val">${all.length}건</div></div>
+    <div class="mc"><div class="mc-lbl">출장비 합계</div><div class="mc-val">${wonF(tot)}</div></div>
+    <div class="mc"><div class="mc-lbl">미지급</div><div class="mc-val" style="color:var(--red)">${wonF(uSum)}</div><div class="mc-sub">${unpaid.length}건</div></div>
+    <div class="mc"><div class="mc-lbl">이번 달</div><div class="mc-val">${thisM.length}건</div><div class="mc-sub">${wonF(thisM.reduce((s,t)=>s+amt(t),0))}원</div></div>`;
+  document.getElementById('d-mybiz').innerHTML=`<div class="card"><div class="bd-mon td-mon">${ks.length?ks.map(k=>{const m=mon[k],h=(m.p+m.u)/mx*100;
+      return `<div title="${+k.slice(5)}월 지급 ${wonF(m.p)} · 미지급 ${wonF(m.u)}"><em>${manF(m.p+m.u)}</em><span class="stk" style="height:${Math.max(2,h)}%"><i style="flex:${m.u};background:#E24B4A"></i><i style="flex:${m.p};background:#378ADD"></i></span>${+k.slice(5)}월</div>`;}).join(''):'<div style="color:var(--text3)">자료 없음</div>'}</div>
+    <div class="bd-leg" style="margin-top:8px"><span><b style="background:#378ADD"></b>지급</span><span><b style="background:#E24B4A"></b>미지급</span></div></div>`;
+  document.getElementById('d-pend').innerHTML=`<div class="td-two">
+    <div class="card"><div class="td-h">미지급 (오래된 순)</div>${Object.keys(um).sort().map(k=>`<div class="td-r"><span>${+k.slice(5)}월</span><span class="td-m">${um[k].n}건</span><b>${wonF(um[k].s)}</b></div>`).join('')||'<div class="td-r"><span style="color:var(--green)">✓ 미지급 없음</span></div>'}
+      ${unpaid.length?`<button class="btn-sm" style="margin-top:8px" onclick="goTrip('settle')">정산 현황 보기</button>`:''}</div>
+    <div class="card"><div class="td-h">사업비별 비중</div>${bzs.map(([n,v])=>`<div class="td-bz"><span>${escH(n)}</span><div class="sb-bar"><i style="width:${tot?v/tot*100:0}%;background:#7F77DD"></i></div><span>${tot?Math.round(v/tot*100):0}%</span></div>`).join('')||'<div style="color:var(--text3)">자료 없음</div>'}
+      <div class="td-h" style="margin-top:12px">다가오는 출장</div>${up.map(t=>`<div class="td-r"><span>${t.start.slice(5).replace('-','/')}</span><span class="td-m" style="flex:1">${escH(t.dest||t.purpose||'')}</span><b style="font-weight:500">${escH(t.person)}</b></div>`).join('')||'<div class="td-r"><span style="color:var(--text3)">없음</span></div>'}</div></div>`;
+};
 </script>
 
 
