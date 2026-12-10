@@ -398,6 +398,45 @@ table th,table td{font-size:13px;}
   #app-todo .rcol .panel{margin-top:0;}
   #app-todo .rcol .evgrid{grid-template-columns:1fr;}
 }
+
+/* ── 시트 달력 모양 맞추기 ── */
+#app-todo .cal.wk9{grid-template-columns:40px repeat(7,minmax(0,1fr)) 150px;}
+#app-todo .cell.oth .d em{color:#B7B7B7;font-style:italic;}
+#app-todo .cell.oth .pill{opacity:.55;}
+#app-todo .cell .d em{font-style:normal;padding:0 4px;border-radius:4px;}
+#app-todo .cell .d em.tdy{background:#FFE599;color:var(--ink);}
+#app-todo .cell .d.su{color:#BF0000;}
+#app-todo .cell .d .hn,#app-todo .wtop .hn{font-size:10.5px;font-weight:500;color:#BF0000;margin-left:4px;}
+#app-todo .cell.now{box-shadow:none;}
+#app-todo .wmemo{background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--ink2);padding:6px;white-space:pre-line;line-height:1.45;overflow:hidden;}
+#app-todo .cmemo{margin-top:10px;font-size:12.5px;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;line-height:1.5;}
+#app-todo .cmemo b,#app-todo .wkmemo b{font-weight:700;color:var(--ink);margin-right:6px;}
+#app-todo .wkmemo{font-size:12.5px;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:8px;line-height:1.5;}
+#app-todo .legend{display:inline-flex;gap:4px;margin-left:10px;vertical-align:1px;}
+#app-todo .legend i{font-style:normal;font-size:11px;padding:1px 8px;border-radius:4px;}
+#app-todo .wtop.hol{color:#BF0000!important;}
+@media(max-width:900px){#app-todo .cal.wk9{grid-template-columns:30px repeat(7,minmax(0,1fr));}#app-todo .cal.wk9 .dow:last-child,#app-todo .wmemo{display:none;}#app-todo .legend{display:none;}}
+
+/* ── 넓은 화면: 달력은 한 화면에 꽉, 스크롤은 오른쪽 일별 상세만 ── */
+#app-todo .shell{padding-bottom:16px;}
+@media(min-width:1300px){
+  #app-todo .main2{min-height:0;}
+  #app-todo .lcol{height:100%;min-height:0;display:flex;flex-direction:column;}
+  #app-todo #calbox{flex:1;min-height:0;}
+  #app-todo #calbox .calcard{height:100%;display:flex;flex-direction:column;}
+  #app-todo #calbox .cal{flex:1;min-height:0;grid-template-rows:auto;grid-auto-rows:minmax(0,1fr);}
+  #app-todo #calbox .cell{min-height:0!important;overflow:hidden;}
+  #app-todo #calbox .wmemo,#app-todo #calbox .wkc{min-height:0;overflow:hidden;}
+  #app-todo #calbox .cmemo{flex:none;max-height:56px;overflow:hidden;}
+  #app-todo #weekbox{flex:1;min-height:0;overflow-y:auto;}
+  #app-todo .rcol{position:static;height:100%;max-height:none;overflow-y:auto;}
+  #app-todo .rcol .panel{min-height:100%;}
+}
+
+#app-todo #calbox .cell.dense .pill{font-size:10.5px;line-height:1.3;padding:0 4px;margin-bottom:1px;}
+#app-todo #calbox .cell.dense .d{margin-bottom:1px;}
+#app-todo #calbox .plus{font-size:11px;color:var(--ink2);font-weight:500;}
+#app-todo #calbox .cell>*{flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -864,6 +903,7 @@ table th,table td{font-size:13px;}
       <div id="calbox"></div>
       <div class="ahead" id="weekbox">
         <div class="band" style="padding-top:0;"><h2>주간 보기</h2><span class="n" id="wkrange"></span></div>
+        <div class="wkmemo" id="wkmemo" style="display:none"></div>
         <div class="wscroll"><div class="wboard" id="ahead"></div></div>
       </div>
     </div>
@@ -1136,40 +1176,49 @@ function renderHead(){
     `<b>${left}</b><span>오늘 남은 일</span>${od?`<span class="od">· 지난 일 ${od}</span>`:''}`;
 }
 
-/* ── 달력 ── */
+/* ── 달력 (시트 [n월] 탭과 같은 모양: 일요일 시작 · 앞뒤 달 날짜 흐리게 · 공휴일 빨강 · 오늘 노랑 · 오른쪽 주간 메모) ── */
+function holi(ds){return SCH&&SCH.holidays?(SCH.holidays.find(h=>h.date===ds)||null):null;}
+function cleanMemo(t){return String(t||'').split('\n').filter(l=>!/^\s*\d+월\s*\d+주(차)?\s*$/.test(l)).join('\n').trim();}
+function weekMemo(sun){const w=SCH&&SCH.memos&&SCH.memos.weeks.find(x=>x.sunday===sun);return w?cleanMemo(w.text):'';}
+function monthMemo(ym){const w=SCH&&SCH.memos&&SCH.memos.months.find(x=>x.month===ym);return w?w.text:'';}
+function monthCount(y,m){
+  const pre=`${y}-${String(m+1).padStart(2,'0')}`,len=new Date(y,m+1,0).getDate();let n=0,plan=0;
+  for(let d=1;d<=len;d++){const ds=`${pre}-${String(d).padStart(2,'0')}`;
+    weekItems(ds,false).forEach(x=>{if(x.ev){n++;if(x.plan)plan++;}});}
+  return {n,plan};
+}
 function renderCal(){
   const y=calCur.getFullYear(),m=calCur.getMonth();
-  const st=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate();
-  const L=['월','화','수','목','금','토','일'];
-  let c=[];for(let i=0;i<st;i++)c.push(null);
-  for(let d=1;d<=len;d++)c.push(ymd(new Date(y,m,d)));
-  while(c.length%7)c.push(null);
-  const ms=monthSum(y,m);
-  const sum=ms.has?[ms.cs||ms.pr?`상담 ${ms.cs} · 홍보 ${ms.pr}`:'',ms.ppl?`참여 ${won(ms.ppl)}명`:'',
-    ms.lv?`휴가 ${Math.round(ms.lv*1000)/1000}일`:'',
-    TRIP()?`초과 ${ms.ot}/7H`:''].filter(Boolean).join(' · '):'';
+  const first=new Date(y,m,1),sun0=new Date(y,m,1-first.getDay());
+  const rows=Math.ceil((first.getDay()+new Date(y,m+1,0).getDate())/7);
+  const L=['일','월','화','수','목','금','토'];
+  const ms=monthSum(y,m),mc=monthCount(y,m);
+  const sum=[ms.ppl?`참여 ${won(ms.ppl)}명`:'',ms.lv?`휴가 ${Math.round(ms.lv*1000)/1000}일`:'',TRIP()?`초과 ${ms.ot}/7H`:''].filter(Boolean).join(' · ');
   let cells='';
-  for(let r=0;r<c.length/7;r++){
-    const mon=new Date(y,m,1-st+7*r),wn=weekNo(ymd(mon));
+  for(let r=0;r<rows;r++){
+    const sun=new Date(sun0.getFullYear(),sun0.getMonth(),sun0.getDate()+7*r),mon=new Date(sun.getFullYear(),sun.getMonth(),sun.getDate()+1);
+    const wn=weekNo(ymd(mon));
     cells+=`<div class="wkc">${wn.n}주${wn.m!==m+1?`<small>${wn.m}월</small>`:''}</div>`;
-    cells+=c.slice(r*7,r*7+7).map(ds=>{
-      if(!ds)return'<div class="cell pad"></div>';
-      const its=schF.todo?itemsOn(ds):[],left=its.filter(x=>!x.done).length,dw=pd(ds).getDay();
-      const late=ds<today()&&left>0,sc=weekItems(ds,true);
-      const pills=[...sc.map(x=>`<div class="pill ${x.cls}">${esc(x.label)}</div>`),
-        ...its.map(x=>`<div class="pill todo ${x.done?'off':late?'late':''}">· ${esc(x.title)}</div>`)];
-      return `<button class="cell ${ds===today()?'now':''} ${ds===selDate?'sel':''}" onclick="pickCell('${ds}')">
-        <span class="d ${dw===6?'sa':dw===0?'su':''}">${Number(ds.slice(8))}
-          ${its.length?`<i class="${left?'':'zero'}">${left||'✓'}</i>`:''}</span>
-        ${pills.slice(0,4).join('')}
-        ${pills.length>4?`<span class="plus">외 ${pills.length-4}건</span>`:''}
+    for(let k=0;k<7;k++){
+      const dd=new Date(sun.getFullYear(),sun.getMonth(),sun.getDate()+k),ds=ymd(dd),oth=dd.getMonth()!==m,h=holi(ds);
+      const sc=weekItems(ds,true);
+      const pills=sc.map(x=>`<div class="pill ${x.cls}">${esc(x.label)}</div>`);
+      cells+=`<button class="cell ${oth?'oth':''} ${ds===selDate?'sel':''}" onclick="pickCell('${ds}')">
+        <span class="d ${h||k===0?'su':k===6?'sa':''}"><em class="${ds===today()?'tdy':''}">${dd.getDate()}</em>${h?`<small class="hn">${esc(h.name)}</small>`:''}</span>
+        ${pills.join('')}
         ${sc.length?`<span class="sdots">${sc.slice(0,5).map(x=>`<b class="${x.cls}"></b>`).join('')}</span>`:''}
-      </button>`;}).join('');
+      </button>`;
+    }
+    const wm=weekMemo(ymd(sun));
+    cells+=`<div class="wmemo">${wm?esc(wm):''}</div>`;
   }
+  const cm=monthMemo(`${y}-${String(m+1).padStart(2,'0')}`);
   document.getElementById('calbox').innerHTML=`<div class="calcard">
-    <div class="calcap">${y}년 ${m+1}월${sum?`<span class="msum">${sum}</span>`:''}</div><div class="cal wk8">
-    <div class="dow">주</div>${L.map(w=>`<div class="dow">${w}</div>`).join('')}
-    ${cells}</div></div>`;
+    <div class="calcap">${y}년 ${m+1}월<span class="msum">이달 상담·홍보 ${mc.n}건 · 계획중 ${mc.plan}건${sum?' · '+sum:''}</span>
+      <span class="legend"><i class="s-plan">계획중</i><i class="s-due">예정</i><i class="s-ok">확정</i><i class="s-done">완료</i></span></div>
+    <div class="cal wk9"><div class="dow">주</div>${L.map(w=>`<div class="dow">${w}</div>`).join('')}<div class="dow">주간 메모</div>
+    ${cells}</div>
+    ${cm?`<div class="cmemo"><b>이달 공통 메모</b>${nl(cm)}</div>`:''}</div>`;
 }
 
 /* ── 줄 ── */
@@ -1203,8 +1252,9 @@ function renderPanel(){
   const d=pd(selDate),wn=weekNo(selDate);
   const name=selDate===today()?'오늘':selDate===shift(today(),1)?'내일':selDate===shift(today(),-1)?'어제':'';
   const body=schPanelHtml(selDate);
-  document.getElementById('panel').innerHTML=`<div class="pday"><b>${d.getMonth()+1}월 ${d.getDate()}일</b>
-      <span>${WD[d.getDay()]}요일 · ${wn.m}월 ${wn.n}주차${name?' · '+name:''}</span></div>`
+  const h=holi(selDate);
+  document.getElementById('panel').innerHTML=`<div class="pday"><b ${h?'style="color:#BF0000"':''}>${d.getMonth()+1}월 ${d.getDate()}일</b>
+      <span>${WD[d.getDay()]}요일 · ${wn.m}월 ${wn.n}주차${name?' · '+name:''}${h?` · <b style="color:#BF0000;font-size:12px">${esc(h.name)}</b>`:''}</span></div>`
     +(body||'<div class="blank">이 날은 일정이 없어요. 위쪽 "+ 일정 추가"로 넣을 수 있어요.</div>')+'<div style="height:8px;"></div>';
 }
 
@@ -1214,7 +1264,28 @@ function weekOf(base){
   return Array.from({length:7},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return ymd(x);});
 }
 window.weekMove=function(n){ selDate = n===0 ? today() : shift(selDate,n); pick(selDate); }
-function render(){renderHead();renderSchBar();renderCal();renderPanel();renderAhead();
+function fitSched(){
+  const m=document.querySelector('#app-todo .main2');if(!m)return;
+  if(window.innerWidth<1300||document.getElementById('app-todo').style.display==='none'){m.style.height='';if(window.innerWidth>=900)fitCells();return;}
+  const top=m.getBoundingClientRect().top+window.scrollY;
+  m.style.height=Math.max(540,window.innerHeight-top-22)+'px';
+  fitCells();
+}
+/* 칸에 들어갈 만큼 다 보여주기: 넘치면 글씨를 줄이고, 그래도 넘치면 끝을 "외 n건"으로 */
+function fitCells(){
+  document.querySelectorAll('#calbox .cell').forEach(c=>{
+    c.classList.remove('dense');c.querySelectorAll('.plus').forEach(x=>x.remove());
+    const ps=[...c.querySelectorAll('.pill')];ps.forEach(p=>p.style.display='');
+    if(!ps.length||c.scrollHeight<=c.clientHeight+1)return;
+    c.classList.add('dense');
+    if(c.scrollHeight<=c.clientHeight+1)return;
+    const more=document.createElement('span');more.className='plus';c.insertBefore(more,ps[ps.length-1].nextSibling);
+    let hid=0;
+    for(let i=ps.length-1;i>0&&c.scrollHeight>c.clientHeight+1;i--){ps[i].style.display='none';hid++;more.textContent=`외 ${hid}건`;}
+  });
+}
+window.addEventListener('resize',()=>fitSched());window.fitSchedG=fitSched;
+function render(){renderHead();renderSchBar();renderCal();renderPanel();renderAhead();setTimeout(fitSched,0);
   const w=schView==='w';document.getElementById('calbox').style.display=w?'none':'';document.getElementById('weekbox').style.display=w?'':'none';
   document.getElementById('vw-m').classList.toggle('on',!w);document.getElementById('vw-w').classList.toggle('on',w);
   if(w){const wn=weekNo(weekOf(selDate)[0]);document.getElementById('h-mo').textContent=`${wn.m}월 ${wn.n}주차`;document.getElementById('h-yr').textContent=wn.y;}}
@@ -1410,7 +1481,7 @@ function weekItems(ds,withCancel){
     const ppl=(cs&&cs.d.people)||(pr&&pr.d.people)||m.people;if(ppl)t.push(ppl+'명');
     if(m.status==='계획중')t.push('계획중');
     if(t.length)lines.push(t.join(' · '));
-    out.push({cls:main.cls,date:ds,text:lines.join('\n'),label:lines[0]});
+    out.push({cls:main.cls,date:ds,text:lines.join('\n'),label:lines[0],ev:true,plan:[cs,pr].some(i=>i&&i.st==='계획중')});
   });
   its.filter(x=>x.src!=='ev').forEach(x=>{
     const e=x.d,lines=[x.label];
@@ -1425,11 +1496,12 @@ function renderAhead(){
   const live=ds=>weekItems(ds);
   const show=days.filter((ds,i)=>i<5||live(ds).length);
   document.getElementById('wkrange').textContent=`${wn.m}월 ${wn.n}주차 · ${Number(days[0].slice(5,7))}/${Number(days[0].slice(8))} ~ ${Number(days[6].slice(5,7))}/${Number(days[6].slice(8))}`;
+  {const wm=weekMemo(shift(days[0],-1)),el=document.getElementById('wkmemo');if(el){el.style.display=wm?'':'none';el.innerHTML=wm?'<b>주간 메모</b> '+nl(wm):'';}}
   document.getElementById('ahead').style.gridTemplateColumns=`repeat(${show.length},minmax(170px,1fr))`;
   document.getElementById('ahead').innerHTML=show.map(ds=>{
     const d=pd(ds),its=live(ds),tr=[];
     return `<div class="wcol ${ds===today()?'now':''} ${ds===selDate?'sel':''}">
-      <div class="wtop" onclick="pickCell('${ds}')">${d.getDate()}<small>(${WD[d.getDay()]})</small></div>
+      <div class="wtop ${holi(ds)?'hol':''}" onclick="pickCell('${ds}')">${d.getDate()}<small>(${WD[d.getDay()]})</small>${holi(ds)?`<small class="hn">${esc(holi(ds).name)}</small>`:''}</div>
       <div class="wbody">${its.map(x=>`<div class="wc2 ${x.cls}" onclick="pickCell('${x.date}')">${esc(x.text)}</div>`).join('')}
         ${tr.map(t=>`<div class="wtr">✈ ${esc(t.person)} ${esc(t.time||'')} · ${won(t.total)}원 ${esc(t.pay)}</div>`).join('')}
         ${its.length||tr.length?'':'<div class="wnone">일정 없음</div>'}</div></div>`;
@@ -1809,6 +1881,7 @@ window.switchApp=function(app){
   if(app==='trip')refreshTripView(currentTripTab);
   if(app==='budget')renderBudgetDash();
   if(app==='todo'&&window.todoBoot)window.todoBoot();
+  if(app==='todo'&&window.fitSchedG)setTimeout(window.fitSchedG,0);
 }
 
 let currentTripTab='dash';
