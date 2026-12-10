@@ -3913,8 +3913,9 @@ function checkList(){
     }
     if(!e.subcat||e.cat==='(세목 확인)')out.push({lv:'red',row:e.id,t:e.subcat?`예산에 없는 세목 "${e.subcat}"`:'세목이 비어 있음',d:`${e.desc||'-'} · ${(parseInt(e.amount)||0).toLocaleString()}원`});
   });
-  const seen={};raw.forEach(x=>{ if(!x.resolNo)return; const k=x.resolNo+'|'+x.amount+'|'+x.sub; (seen[k]=seen[k]||[]).push(x); });
-  Object.values(seen).filter(a=>a.length>1).forEach(a=>out.push({lv:'amber',row:a[1].row,t:`같은 결의번호·금액이 ${a.length}번 (${a.map(x=>x.row+'행').join(', ')})`,d:`${a[0].resolNo} · ${(a[0].amount||0).toLocaleString()}원 — 나눠 적은 거면 괜찮아요`}));
+  /* 한 결의를 사람마다 나눠 적은 줄은 연번이 달라서 정상. 연번까지 같고 나머지도 똑같으면 같은 줄을 두 번 적은 것으로 봄 */
+  const seen={};raw.forEach(x=>{ if(!x.resolNo)return; const k=[x.no,x.resolNo,x.amount,x.sub,x.spendDate||'',x.desc||''].join('|'); (seen[k]=seen[k]||[]).push(x); });
+  Object.values(seen).filter(a=>a.length>1).forEach(a=>out.push({lv:'amber',row:a[1].row,t:`똑같은 줄이 ${a.length}번 (${a.map(x=>x.row+'행').join(', ')})`,d:`연번 ${a[0].no} · ${a[0].resolNo} · ${(a[0].amount||0).toLocaleString()}원 — 한 줄을 두 번 적은 것 같아요`}));
   BUDGET_CATS.forEach(c=>c.subs.forEach(s=>{
     const sp=subSpentOf(c.name,s.name),pend=sumAmt(budgetExpenses.filter(e=>e.cat===c.name&&e.subcat===s.name&&e.spend!=='지출완료'));
     if(sp>s.budget)out.push({lv:'red',t:`${s.name} 예산 초과`,d:`지출 ${sp.toLocaleString()}원 / 예산 ${s.budget.toLocaleString()}원 (${(sp-s.budget).toLocaleString()}원 초과)`});
