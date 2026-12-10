@@ -1105,7 +1105,7 @@ const SCH_URL='sched-sheet-url',SCH_KEY='sched-sheet-key',SCH_LINK='sched-sheet-
 const lsG=k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}};
 const lsS=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k);}catch(e){}};
 let SCH=null,schAt=0,schState='',schBusy=false;
-const SCH_CATS=[['cs','상담소'],['pr','홍보단'],['mt','출장·회의'],['etc','기타'],['lv','휴가'],['ot','초과'],['tr','출장']];
+const SCH_CATS=[['cs','상담소'],['pr','홍보단'],['mt','회의'],['etc','기타'],['lv','휴가'],['ot','초과'],['tr','출장']];
 let schF=(()=>{try{return Object.assign({cs:1,pr:1,mt:1,etc:1,lv:1,ot:1,tr:1},JSON.parse(lsG(SCH_F)||'{}'));}catch(e){return {cs:1,pr:1,mt:1,etc:1,lv:1,ot:1,tr:1};}})();
 const TRIP=()=>window.TRIPSHEET||null;
 const ST_CLS={'계획중':'s-plan','예정':'s-due','확정':'s-ok','완료':'s-done','취소':'s-cancel'};
@@ -1247,7 +1247,8 @@ function schOn(ds,all){
   if(SCH){
     SCH.events.forEach(e=>{ if(e.date!==ds)return; const k=catKey(e.cat); if(!ok(k))return;
       out.push({src:'ev',k,st:e.status,cls:ST_CLS[e.status]||'s-none',label:`[${shortCat(e.cat)}${e.no||''}] ${e.title||e.cat}`,d:e}); });
-    SCH.others.forEach(o=>{ if(o.date!==ds||o.cat==='근태')return; const k=catKey(o.cat); if(!ok(k))return;
+    SCH.others.forEach(o=>{ if(o.date!==ds||o.cat==='근태')return;
+      if(/출장/.test(o.cat)&&/출장/.test(o.title))return;   // 출장은 근태·출장관리 [출장] 탭에서만 const k=catKey(o.cat); if(!ok(k))return;
       out.push({src:'ot',k,st:o.status,cls:ST_CLS[o.status]||'s-none',label:`[${shortCat(o.cat)}] ${o.title}`,d:o}); });
   }
   const T=TRIP();
