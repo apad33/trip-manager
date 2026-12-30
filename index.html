@@ -34,6 +34,7 @@ body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--bg);co
 .topbar-logo{font-size:15px;font-weight:700;color:var(--blue);}
 .topbar-biz{display:none;}
 .topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.yr-sel{font:inherit;font-size:13px;font-weight:700;color:var(--text);background:var(--surface2);border:1px solid var(--border2);border-radius:999px;padding:6px 10px;cursor:pointer;}
 .user-avatar{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);}
 .user-name{font-size:12px;color:var(--text2);max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .sync-badge{font-size:11px;padding:3px 10px;border-radius:999px;font-weight:500;}
@@ -545,6 +546,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(
       <button class="app-tab" onclick="switchApp('trip')">출장 관리</button>
     </div>
     <div class="topbar-actions">
+      <select id="app-year" class="yr-sel" title="볼 연도 (연도마다 시트를 따로 연결해요)" onchange="setAppYear(this.value)"></select>
       <span id="sync-status" class="sync-badge sync-ing">연결 중...</span>
       <img id="user-avatar" class="user-avatar" src="" alt="" style="display:none;">
       <span id="user-name" class="user-name"></span>
@@ -589,10 +591,10 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(
         <div id="monthly-content"></div>
       </div>
       <div id="tp-setup" class="pane">
-        <div class="sec">구글시트 연결</div>
+        <div class="sec"><span class="yr-now">2026</span>년 구글시트 연결</div>
         <div class="card" style="margin-bottom:14px;">
           <div style="font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:12px;">
-            <b>★ 2026년 근태·출장관리</b> 시트의 [출장] 탭을 읽어 와서 대시보드·월별 합계·목록·정산 현황에 보여줘요.
+            <b>★ <span class="yr-now">2026</span>년 근태·출장관리</b> 시트의 [출장] 탭을 읽어 와서 대시보드·월별 합계·목록·정산 현황에 보여줘요.
             연결하면 출장 등록·수정·정산은 시트에서 하고, 앱은 보기만 해요. 앱에 원래 있던 출장 기록은 지우지 않고 그대로 둬요.
           </div>
           <div class="grid2" style="margin-bottom:12px;">
@@ -642,7 +644,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(
             <div class="grid2" style="margin-bottom:12px;">
               <div class="fg"><label>출장 시작일 *</label>
                 <div style="display:flex;align-items:center;gap:5px;">
-                  <span style="font-size:13px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 11px;border-radius:8px;border:1px solid var(--border2);">2026</span>
+                  <span class="yr-now" style="font-size:13px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 11px;border-radius:8px;border:1px solid var(--border2);">2026</span>
                   <span style="color:var(--text3);">-</span>
                   <input type="text" id="a-start-m" placeholder="MM" maxlength="2" inputmode="numeric" style="width:46px;text-align:center;" oninput="this.value=this.value.replace(/\D/g,'');if(this.value.length===2)document.getElementById('a-start-d').focus();" onblur="if(this.value.length===1)this.value='0'+this.value;">
                   <span style="color:var(--text3);">-</span>
@@ -651,7 +653,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(
               </div>
               <div class="fg"><label>출장 종료일 *</label>
                 <div style="display:flex;align-items:center;gap:5px;">
-                  <span style="font-size:13px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 11px;border-radius:8px;border:1px solid var(--border2);">2026</span>
+                  <span class="yr-now" style="font-size:13px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 11px;border-radius:8px;border:1px solid var(--border2);">2026</span>
                   <span style="color:var(--text3);">-</span>
                   <input type="text" id="a-end-m" placeholder="MM" maxlength="2" inputmode="numeric" style="width:46px;text-align:center;" oninput="this.value=this.value.replace(/\D/g,'');if(this.value.length===2)document.getElementById('a-end-d').focus();" onblur="if(this.value.length===1)this.value='0'+this.value;">
                   <span style="color:var(--text3);">-</span>
@@ -797,7 +799,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(
               <div class="fg"><label>품의번호</label><input type="text" id="ba-doc" placeholder="예: 추진팀-86"></div>
               <div class="fg"><label>결의일자 *</label>
                 <div style="display:flex;align-items:center;gap:6px;">
-                  <span style="font-size:13px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 12px;border-radius:8px;border:1px solid var(--border2);">2026</span>
+                  <span class="yr-now" style="font-size:13px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 12px;border-radius:8px;border:1px solid var(--border2);">2026</span>
                   <span style="color:var(--text3);">-</span>
                   <input type="text" id="ba-date-m" placeholder="MM" maxlength="2" inputmode="numeric" style="width:50px;text-align:center;" oninput="this.value=this.value.replace(/\D/g,'');if(this.value.length===2)document.getElementById('ba-date-d').focus();" onblur="if(this.value.length===1)this.value='0'+this.value;">
                   <span style="color:var(--text3);">-</span>
@@ -829,7 +831,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(
               </div>
               <div class="fg"><label>제출일자</label>
                 <div style="display:flex;align-items:center;gap:5px;">
-                  <span style="font-size:12px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 10px;border-radius:8px;border:1px solid var(--border2);">2026</span>
+                  <span class="yr-now" style="font-size:12px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 10px;border-radius:8px;border:1px solid var(--border2);">2026</span>
                   <span style="color:var(--text3);">-</span>
                   <input type="text" id="ba-subm-m" placeholder="MM" maxlength="2" inputmode="numeric" style="width:44px;text-align:center;" oninput="this.value=this.value.replace(/\D/g,'');if(this.value.length===2)document.getElementById('ba-subm-d').focus();" onblur="if(this.value.length===1)this.value='0'+this.value;">
                   <span style="color:var(--text3);">-</span>
@@ -839,7 +841,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(
               </div>
               <div class="fg"><label>지출일자</label>
                 <div style="display:flex;align-items:center;gap:5px;">
-                  <span style="font-size:12px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 10px;border-radius:8px;border:1px solid var(--border2);">2026</span>
+                  <span class="yr-now" style="font-size:12px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 10px;border-radius:8px;border:1px solid var(--border2);">2026</span>
                   <span style="color:var(--text3);">-</span>
                   <input type="text" id="ba-spend-m" placeholder="MM" maxlength="2" inputmode="numeric" style="width:44px;text-align:center;" oninput="this.value=this.value.replace(/\D/g,'');if(this.value.length===2)document.getElementById('ba-spend-d').focus();" onblur="if(this.value.length===1)this.value='0'+this.value;">
                   <span style="color:var(--text3);">-</span>
@@ -894,7 +896,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(
       <div id="bp-rev" class="pane"><div id="rv-content"></div></div>
 
       <div id="bp-setup" class="pane">
-        <div class="sec">구글시트 연결</div>
+        <div class="sec"><span class="yr-now">2026</span>년 구글시트 연결</div>
         <div class="card" style="margin-bottom:20px;">
           <div style="font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.6;">연결하면 예산·지출·수입을 구글시트에서 읽어 와서 대시보드와 월별 현황에 보여줍니다. 입력과 수정은 시트에서 하고, 앱은 보기만 해요. 잔액 대사 기록은 지금처럼 앱에 남습니다.</div>
           <div class="grid2" style="margin-bottom:12px;">
@@ -961,7 +963,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(
 <div class="veil" id="v-link">
   <div class="sheet">
     <div>
-      <h3>월간일정 시트 연결</h3>
+      <h3><span class="yr-now">2026</span>년 월간일정 시트 연결</h3>
       <p class="lede">★ 월간일정관리 시트의 Apps Script 웹 앱 주소와 비밀키예요. 달력에 사업 일정이 같이 보여요.<br>휴가·초과근무·출장은 출장 관리 → 설정의 근태·출장관리 시트 연결을 그대로 써요.</p>
       <div class="f"><label>웹 앱 URL</label><input type="text" id="lk-surl" placeholder="https://script.google.com/macros/s/.../exec"></div>
       <div class="f"><label>비밀키</label><input type="password" id="lk-skey" autocomplete="off"></div>
@@ -978,9 +980,23 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(
   </div>
 
 <script>
+/* ═════════ 연도 선택: 시트는 해마다 새 파일, 연결 정보는 연도별로 따로 저장 ═════════
+   2026년 연결은 예전 이름 그대로(budget-sheet-url 등), 2027년부터는 이름 뒤에 @연도 */
+const LEGACY_Y=2026;
+const APPY=(()=>{const now=new Date().getFullYear();let y=NaN;try{y=parseInt(localStorage.getItem('app-year'),10);}catch(e){}
+  return (y>=LEGACY_Y&&y<=now+1)?y:Math.max(LEGACY_Y,now);})();
+window.APPY=APPY;window.LEGACY_Y=LEGACY_Y;
+const LINK_RE=/^(budget|trip|sched)-sheet-(url|key|link)$/;
+window.yk=k=>(LINK_RE.test(k)&&APPY!==LEGACY_Y)?k+'@'+APPY:k;
+window.appYears=function(){const now=new Date(),last=Math.max(now.getFullYear()+(now.getMonth()>=10?1:0),APPY),a=[];
+  for(let y=LEGACY_Y;y<=last;y++)a.push(y);return a;};
+window.setAppYear=function(y){y=parseInt(y,10);if(!y||y===APPY)return;try{localStorage.setItem('app-year',String(y));}catch(e){}location.reload();};
+(function(){const sel=document.getElementById('app-year');
+  if(sel)sel.innerHTML=appYears().map(y=>`<option value="${y}" ${y===APPY?'selected':''}>${y}년</option>`).join('');
+  document.querySelectorAll('.yr-now').forEach(e=>e.textContent=APPY);})();
 
 /* ═════════ 일정관리 (월간일정 시트 + 근태·출장관리 시트, 보기 전용) ═════════ */
-let selDate=ymd(new Date()),calCur=new Date();
+let selDate=(()=>{const n=new Date(),y=n.getFullYear();return APPY===y?ymd(n):APPY<y?APPY+'-12-01':APPY+'-01-01';})(),calCur=(()=>{const[a,b]=selDate.split('-').map(Number);return new Date(a,b-1,1);})();
 const WD=['일','월','화','수','목','금','토'];
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function pd(s){const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c);}
@@ -1095,15 +1111,15 @@ window.setView=function(v){schView=v;try{localStorage.setItem('sched-view',v);}c
 window.calMove=function(n){
   if(schView==='w'){weekMove(7*n);return;}
   calCur=new Date(calCur.getFullYear(),calCur.getMonth()+n,1);render();}
-window.calNow=function(){calCur=new Date();pick(today());}
+window.calNow=function(){const n=new Date();if(n.getFullYear()!==APPY){const d=APPY<n.getFullYear()?APPY+'-12-01':APPY+'-01-01';calCur=pd(d);pick(d);return;}calCur=new Date();pick(today());}
 
 window.closeAll=function(){document.querySelectorAll('.veil').forEach(v=>v.style.display='none');}
 function note(m){const n=document.getElementById('note');n.textContent=m;n.classList.add('on');
   clearTimeout(n._h);n._h=setTimeout(()=>n.classList.remove('on'),1500);}
 /* ═════════ 일정 달력: 월간일정 시트 + 근태·출장관리(휴가·초과·출장) — 보기 전용 ═════════ */
 const SCH_URL='sched-sheet-url',SCH_KEY='sched-sheet-key',SCH_LINK='sched-sheet-link',SCH_F='sched-filter-v1';
-const lsG=k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}};
-const lsS=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k);}catch(e){}};
+const lsG=k=>{try{return localStorage.getItem(yk(k))||'';}catch(e){return '';}};
+const lsS=(k,v)=>{try{v?localStorage.setItem(yk(k),v):localStorage.removeItem(yk(k));}catch(e){}};
 let SCH=null,schAt=0,schState='',schBusy=false;
 const SCH_CATS=[['cs','상담소'],['pr','홍보단'],['mt','회의'],['etc','기타'],['lv','휴가'],['ot','초과'],['tr','출장']];
 let schF=(()=>{try{return Object.assign({cs:1,pr:1,mt:1,etc:1,lv:1,ot:1,tr:1},JSON.parse(lsG(SCH_F)||'{}'));}catch(e){return {cs:1,pr:1,mt:1,etc:1,lv:1,ot:1,tr:1};}})();
@@ -1764,8 +1780,8 @@ window.addTrip=async function(){
   const sd=p2('a-start-d');
   const em=p2('a-end-m');
   const ed=p2('a-end-d');
-  const start=sm&&sd&&sm!=='00'&&sd!=='00'?`2026-${sm}-${sd}`:'';
-  const end=em&&ed&&em!=='00'&&ed!=='00'?`2026-${em}-${ed}`:'';
+  const start=sm&&sd&&sm!=='00'&&sd!=='00'?`${APPY}-${sm}-${sd}`:'';
+  const end=em&&ed&&em!=='00'&&ed!=='00'?`${APPY}-${em}-${ed}`:'';
   const raw=document.getElementById('a-biz').value;
   const bizId=raw==='my'?'my':parseInt(raw);
   const vehicle=document.querySelector('input[name="vehicle"]:checked').value;
@@ -1841,7 +1857,7 @@ window.openTripEdit=function(id){
       <div class="fg"><label>출장지 *</label><input type="text" id="e-dest" value="${t.dest}"></div>
       <div class="fg"><label>시작일 *</label>
         <div style="display:flex;align-items:center;gap:5px;">
-          <span style="font-size:13px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 11px;border-radius:8px;border:1px solid var(--border2);">2026</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 11px;border-radius:8px;border:1px solid var(--border2);">${APPY}</span>
           <span>-</span>
           <input type="text" id="e-sm" value="${t.start.slice(5,7)}" maxlength="2" inputmode="numeric" style="width:46px;text-align:center;" oninput="this.value=this.value.replace(/\\D/g,'');if(this.value.length===2)document.getElementById('e-sd').focus();" onblur="if(this.value.length===1)this.value='0'+this.value;">
           <span>-</span>
@@ -1850,7 +1866,7 @@ window.openTripEdit=function(id){
       </div>
       <div class="fg"><label>종료일 *</label>
         <div style="display:flex;align-items:center;gap:5px;">
-          <span style="font-size:13px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 11px;border-radius:8px;border:1px solid var(--border2);">2026</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 11px;border-radius:8px;border:1px solid var(--border2);">${APPY}</span>
           <span>-</span>
           <input type="text" id="e-em" value="${t.end.slice(5,7)}" maxlength="2" inputmode="numeric" style="width:46px;text-align:center;" oninput="this.value=this.value.replace(/\\D/g,'');if(this.value.length===2)document.getElementById('e-ed').focus();" onblur="if(this.value.length===1)this.value='0'+this.value;">
           <span>-</span>
@@ -1886,7 +1902,7 @@ window.saveTripEdit=async function(id){
   const sd=p2('e-sd');
   const em=p2('e-em');
   const ed=p2('e-ed');
-  const start=`2026-${sm}-${sd}`,end=`2026-${em}-${ed}`;
+  const start=`${APPY}-${sm}-${sd}`,end=`${APPY}-${em}-${ed}`;
   if(!person||!dest||!sm||!sd||!em||!ed){showMsg('e-msg','필수 항목을 입력해 주세요','err');return;}
   const raw=document.getElementById('e-biz').value;
   t.person=person;t.dest=dest;t.start=start;t.end=end;
@@ -2534,7 +2550,7 @@ window.addBudgetExpense=function(){
   const doc = document.getElementById('ba-doc').value.trim();
   const mo = p2('ba-date-m');
   const dy = p2('ba-date-d');
-  const date = mo&&dy?`2026-${mo}-${dy}`:'';
+  const date = mo&&dy?`${APPY}-${mo}-${dy}`:'';
   const cat = document.getElementById('ba-cat').value;
   const subcat = document.getElementById('ba-subcat').value;
   const desc = document.getElementById('ba-desc').value.trim();
@@ -2549,13 +2565,13 @@ window.addBudgetExpense=function(){
   // 제출일자
   const submM = p2('ba-subm-m');
   const submD = p2('ba-subm-d');
-  const submitDate = submM&&submD?`2026-${submM}-${submD}`:'';
+  const submitDate = submM&&submD?`${APPY}-${submM}-${submD}`:'';
   const submit = submitDate?'제출완료':'미제출';
 
   // 지출일자
   const spendM = p2('ba-spend-m');
   const spendD = p2('ba-spend-d');
-  const spendDate = spendM&&spendD?`2026-${spendM}-${spendD}`:'';
+  const spendDate = spendM&&spendD?`${APPY}-${spendM}-${spendD}`:'';
   const spend = spendDate?'지출완료':'대기';
 
   budgetExpenses.push({id:budgetNextId++,doc,date,cat,subcat,desc,amount,payee,approval,approvalDate,submit,submitDate,spend,spendDate,memo});
@@ -2581,7 +2597,7 @@ window.openBudgetEdit=function(id){
       <div class="fg"><label>품의번호</label><input type="text" id="e-doc" value="${e.doc||''}"></div>
       <div class="fg"><label>결의일자</label>
         <div style="display:flex;align-items:center;gap:5px;">
-          <span style="font-size:13px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 10px;border-radius:8px;border:1px solid var(--border2);">2026</span>
+          <span style="font-size:13px;font-weight:600;color:var(--text2);background:var(--surface2);padding:8px 10px;border-radius:8px;border:1px solid var(--border2);">${APPY}</span>
           <span>-</span>
           <input type="text" id="e-dm" value="${e.date.slice(5,7)}" maxlength="2" inputmode="numeric" style="width:44px;text-align:center;" oninput="this.value=this.value.replace(/\\D/g,'');if(this.value.length===2)document.getElementById('e-dd').focus();" onblur="if(this.value.length===1)this.value='0'+this.value;">
           <span>-</span>
@@ -2603,7 +2619,7 @@ window.openBudgetEdit=function(id){
     <div class="grid3" style="margin-bottom:12px;">
       <div class="fg"><label>결재일자</label>
         <div style="display:flex;align-items:center;gap:4px;">
-          <span style="font-size:11px;font-weight:600;color:var(--text2);background:var(--surface2);padding:6px 7px;border-radius:7px;border:1px solid var(--border2);">2026</span>
+          <span style="font-size:11px;font-weight:600;color:var(--text2);background:var(--surface2);padding:6px 7px;border-radius:7px;border:1px solid var(--border2);">${APPY}</span>
           <span style="color:var(--text3);">-</span>
           <input type="text" id="e-appr-m" value="${e.approvalDate?e.approvalDate.slice(5,7):''}" maxlength="2" inputmode="numeric" style="width:38px;text-align:center;" oninput="this.value=this.value.replace(/\\D/g,'');if(this.value.length===2)document.getElementById('e-appr-d').focus();" onblur="if(this.value.length===1)this.value='0'+this.value;">
           <span style="color:var(--text3);">-</span>
@@ -2613,7 +2629,7 @@ window.openBudgetEdit=function(id){
       </div>
       <div class="fg"><label>제출일자</label>
         <div style="display:flex;align-items:center;gap:4px;">
-          <span style="font-size:11px;font-weight:600;color:var(--text2);background:var(--surface2);padding:6px 7px;border-radius:7px;border:1px solid var(--border2);">2026</span>
+          <span style="font-size:11px;font-weight:600;color:var(--text2);background:var(--surface2);padding:6px 7px;border-radius:7px;border:1px solid var(--border2);">${APPY}</span>
           <span style="color:var(--text3);">-</span>
           <input type="text" id="e-subm-m" value="${e.submitDate?e.submitDate.slice(5,7):''}" maxlength="2" inputmode="numeric" style="width:38px;text-align:center;" oninput="this.value=this.value.replace(/\\D/g,'');if(this.value.length===2)document.getElementById('e-subm-d').focus();" onblur="if(this.value.length===1)this.value='0'+this.value;">
           <span style="color:var(--text3);">-</span>
@@ -2623,7 +2639,7 @@ window.openBudgetEdit=function(id){
       </div>
       <div class="fg"><label>지출일자</label>
         <div style="display:flex;align-items:center;gap:4px;">
-          <span style="font-size:11px;font-weight:600;color:var(--text2);background:var(--surface2);padding:6px 7px;border-radius:7px;border:1px solid var(--border2);">2026</span>
+          <span style="font-size:11px;font-weight:600;color:var(--text2);background:var(--surface2);padding:6px 7px;border-radius:7px;border:1px solid var(--border2);">${APPY}</span>
           <span style="color:var(--text3);">-</span>
           <input type="text" id="e-spend-m" value="${e.spendDate?e.spendDate.slice(5,7):''}" maxlength="2" inputmode="numeric" style="width:38px;text-align:center;" oninput="this.value=this.value.replace(/\\D/g,'');if(this.value.length===2)document.getElementById('e-spend-d').focus();" onblur="if(this.value.length===1)this.value='0'+this.value;">
           <span style="color:var(--text3);">-</span>
@@ -2653,24 +2669,24 @@ window.saveBudgetEdit=function(id){
   const mo = p2('e-dm');
   const dy = p2('e-dd');
   e.doc = document.getElementById('e-doc').value.trim();
-  e.date = `2026-${mo}-${dy}`;
+  e.date = `${APPY}-${mo}-${dy}`;
   e.cat = document.getElementById('e-cat').value;
   e.subcat = document.getElementById('e-subcat').value;
   e.desc = document.getElementById('e-desc').value.trim();
   e.amount = parseInt(document.getElementById('e-amount').value)||0;
   const apprM2 = p2('e-appr-m');
   const apprD2 = p2('e-appr-d');
-  e.approvalDate = apprM2&&apprD2?`2026-${apprM2}-${apprD2}`:'';
+  e.approvalDate = apprM2&&apprD2?`${APPY}-${apprM2}-${apprD2}`:'';
   e.approval = e.approvalDate?'결재완료':(e.approval==='결재중'?'결재중':'미결재');   // 결재중은 수정해도 유지
 
   const submM = p2('e-subm-m');
   const submD = p2('e-subm-d');
-  e.submitDate = submM&&submD?`2026-${submM}-${submD}`:'';
+  e.submitDate = submM&&submD?`${APPY}-${submM}-${submD}`:'';
   e.submit = e.submitDate?'제출완료':'미제출';
 
   const spendM = p2('e-spend-m');
   const spendD = p2('e-spend-d');
-  e.spendDate = spendM&&spendD?`2026-${spendM}-${spendD}`:'';
+  e.spendDate = spendM&&spendD?`${APPY}-${spendM}-${spendD}`:'';
   e.spend = e.spendDate?'지출완료':'대기';
   e.payee = document.getElementById('e-payee').value.trim();
   e.memo = document.getElementById('e-memo').value.trim();
@@ -2814,8 +2830,8 @@ window.exportBudgetCSV=function(){
 /* ═════════ 예산: 구글시트 연동 (입력은 시트, 앱은 보기) ═════════ */
 var sheetMode=false, inSnap=false, fbBudget=null, sheetData=null, sheetLoadedAt=0;
 const BSH_URL='budget-sheet-url', BSH_KEY='budget-sheet-key', BSH_LINK='budget-sheet-link';
-const lsGet=k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}};
-const lsSet=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k);}catch(e){}};
+const lsGet=k=>{try{return localStorage.getItem(yk(k))||'';}catch(e){return '';}};
+const lsSet=(k,v)=>{try{v?localStorage.setItem(yk(k),v):localStorage.removeItem(yk(k));}catch(e){}};
 
 function captureFbBudget(){
   fbBudget={budgetExpenses,BUDGET_CATS,budgetIncomes,BUDGET_TOTAL,BUDGET_BASE_TOTAL};
@@ -2831,6 +2847,8 @@ function setSheetMode(on){
   const rb=document.getElementById('bsheet-refresh');if(rb)rb.style.display=on?'inline-block':'none';
 }
 // 시트 내용을 앱이 쓰는 모양(BUDGET_CATS·budgetExpenses·budgetIncomes)으로 바꿔 끼운다
+const EMPTY_BUDGET=()=>({__empty:true,budget:[],expenses:[],incomes:[],revisions:null,gids:{}});
+function useEmptyBudget(){sheetData=EMPTY_BUDGET();sheetLoadedAt=0;applyBudgetSheet(sheetData);}
 function applyBudgetSheet(d){
   const cats=[],byName={},catOf={};
   (d.budget||[]).forEach(b=>{
@@ -2853,7 +2871,8 @@ function applyBudgetSheet(d){
   budgetIncomes=(d.incomes||[]).map(x=>({id:x.row,date:x.date,type:x.type,amount:x.amount,cat:'',memo:[x.desc,x.memo].filter(Boolean).join(' · ')}));
   setSheetMode(true);
   const t=new Date(sheetLoadedAt);
-  sheetStatus('on',`구글시트 연동 · ${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')} 불러옴 · 지출 ${budgetExpenses.length}건`);
+  if(d.__empty)sheetStatus('',`${window.APPY}년 예산관리 시트 미연결 · 예산 설정에서 연결`);
+  else sheetStatus('on',`${window.APPY}년 구글시트 · ${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')} 불러옴 · 지출 ${budgetExpenses.length}건`);
   if(document.getElementById('app-budget').style.display!=='none')goBudget(currentBudgetTab);
 }
 window.loadBudgetSheet=async function(manual){
@@ -2885,8 +2904,9 @@ window.connectBudgetSheet=async function(){
   showMsg('bsh-msg',ok?'✅ 연결됐어요':'연결 실패',ok?'ok':'err');
 }
 window.disconnectBudgetSheet=function(){
-  if(!confirm('구글시트 연결을 끊을까요?\n앱에 원래 저장돼 있던 예산 데이터로 돌아가요. 시트 내용은 그대로 남아요.'))return;
-  lsSet(BSH_URL,'');lsSet(BSH_KEY,'');sheetData=null;
+  if(!confirm(`${window.APPY}년 구글시트 연결을 끊을까요?\n`+(window.APPY===window.LEGACY_Y?'앱에 원래 저장돼 있던 예산 데이터로 돌아가요. ':'')+'시트 내용은 그대로 남아요.'))return;
+  lsSet(BSH_URL,'');lsSet(BSH_KEY,'');lsSet(BSH_LINK,'');sheetData=null;
+  if(window.APPY!==window.LEGACY_Y){useEmptyBudget();goBudget(currentBudgetTab);return;}
   if(fbBudget){({budgetExpenses,BUDGET_CATS,budgetIncomes,BUDGET_TOTAL,BUDGET_BASE_TOTAL}=fbBudget);}
   setSheetMode(false);sheetStatus('','구글시트 미연결 · 예산 설정에서 연결');
   goBudget(currentBudgetTab);
@@ -2915,7 +2935,7 @@ window.openBudgetSheet=function(){
 // 예산 설정 화면에 저장된 연결값 채우기
 {const u=document.getElementById('bsh-url'),k=document.getElementById('bsh-key');if(u)u.value=lsGet(BSH_URL);if(k)k.value=lsGet(BSH_KEY);}
 // 처음 열 때, 그리고 시트에서 고치고 돌아왔을 때 다시 읽는다
-if(lsGet(BSH_URL))loadBudgetSheet(false);
+if(lsGet(BSH_URL))loadBudgetSheet(false); else if(window.APPY!==window.LEGACY_Y)useEmptyBudget();
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'&&sheetMode&&Date.now()-sheetLoadedAt>30000)loadBudgetSheet(false);
 });
@@ -2945,8 +2965,10 @@ function tripBizId(name,extra){
   if(!x){x={id:900000+extra.length,name,owner:'시트'};extra.push(x);}
   return x.id;
 }
+const EMPTY_TRIP=()=>({__empty:true,trips:[],leaves:[],overtime:[]});
+function useEmptyTrip(){tripData=EMPTY_TRIP();tripLoadedAt=0;applyTripSheet(tripData);}
 function applyTripSheet(d){
-  window.TRIPSHEET=d; if(window.schRender)window.schRender();
+  window.TRIPSHEET=d.__empty?null:d; if(window.schRender)window.schRender();
   const extra=[];
   trips=(d.trips||[]).map(r=>{
     const paid=r.pay==='지급',ex=r.pay==='지급제외';
@@ -2958,7 +2980,8 @@ function applyTripSheet(d){
   otherBiz=[...((fbTrip&&fbTrip.otherBiz)||[]),...extra];
   setTripMode(true);
   const t=new Date(tripLoadedAt);
-  tripStatus('on',`구글시트 연동 · ${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')} 불러옴 · 출장 ${trips.length}건`);
+  if(d.__empty)tripStatus('',`${window.APPY}년 근태·출장관리 시트 미연결 · 설정에서 연결`);
+  else tripStatus('on',`${window.APPY}년 구글시트 · ${t.getHours()}:${String(t.getMinutes()).padStart(2,'0')} 불러옴 · 출장 ${trips.length}건`);
   if(document.getElementById('app-trip').style.display!=='none')refreshTripView(currentTripTab);
 }
 window.loadTripSheet=async function(manual){
@@ -2992,8 +3015,9 @@ window.connectTripSheet=async function(){
   showMsg('tsh-msg',ok?'✅ 연결됐어요':'연결 실패',ok?'ok':'err');
 }
 window.disconnectTripSheet=function(){
-  if(!confirm('출장 구글시트 연결을 끊을까요?\n앱에 원래 저장돼 있던 출장 기록으로 돌아가요. 시트 내용은 그대로 남아요.'))return;
-  lsSet(TSH_URL,'');lsSet(TSH_KEY,'');tripData=null;window.TRIPSHEET=null;if(window.schRender)window.schRender();
+  if(!confirm(`${window.APPY}년 출장 구글시트 연결을 끊을까요?\n`+(window.APPY===window.LEGACY_Y?'앱에 원래 저장돼 있던 출장 기록으로 돌아가요. ':'')+'시트 내용은 그대로 남아요.'))return;
+  lsSet(TSH_URL,'');lsSet(TSH_KEY,'');lsSet(TSH_LINK,'');tripData=null;window.TRIPSHEET=null;if(window.schRender)window.schRender();
+  if(window.APPY!==window.LEGACY_Y){useEmptyTrip();refreshTripView(currentTripTab);return;}
   if(fbTrip){({trips,tripNextId,otherBiz}=fbTrip);}
   setTripMode(false);tripStatus('','구글시트 미연결 · 설정에서 연결');
   refreshTripView(currentTripTab);
@@ -3012,7 +3036,7 @@ window.openTripSheet=function(){
   };
 });
 {const u=document.getElementById('tsh-url'),k=document.getElementById('tsh-key');if(u)u.value=lsGet(TSH_URL);if(k)k.value=lsGet(TSH_KEY);}
-if(lsGet(TSH_URL))loadTripSheet(false);
+if(lsGet(TSH_URL))loadTripSheet(false); else if(window.APPY!==window.LEGACY_Y)useEmptyTrip();
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'&&tripMode&&Date.now()-tripLoadedAt>30000)loadTripSheet(false);
 });
@@ -3094,6 +3118,7 @@ function rvByMok(rows){
 /* ───── 화면 ───── */
 window.renderRevision = function(){
   const box = document.getElementById('rv-content'), d = rvData();
+  if(sheetData && sheetData.__empty){ box.innerHTML = `<div class="card" style="font-size:13px;line-height:1.8;">${window.APPY}년 예산관리 시트를 연결하면 예산 차수가 보여요. (예산 설정 → ${window.APPY}년 구글시트 연결)</div>`; return; }
   if(!d){
     box.innerHTML = `<div class="card" style="font-size:13px;line-height:1.8;">예산 차수 정보가 아직 없어요.<br>
       ① 구글시트에 <b>[예산차수]</b> 탭이 있는지 확인하고 ② 시트의 Apps Script를 새 코드로 바꾼 뒤 <b>배포 → 배포 관리 → 연필 → 새 버전</b>으로 다시 배포해 주세요.
@@ -3190,9 +3215,11 @@ window.rvSet = function(k, v){
 const LINK_KEYS={budget:[BSH_URL,BSH_KEY],trip:[TSH_URL,TSH_KEY],sched:['sched-sheet-url','sched-sheet-key']};
 let linkUnsub=null,linkReady=false;
 function localLinks(){const o={};Object.entries(LINK_KEYS).forEach(([k,[u,s]])=>{o[k]={url:lsGet(u),key:lsGet(s)};});return o;}
+const linkField=()=>window.APPY===window.LEGACY_Y?null:'y'+window.APPY;
 window.saveLinksRemote=async function(){
   if(!curUser)return;
-  try{await setDoc(doc(db,'users',curUser.uid,'data','sheetlinks'),{...localLinks(),updatedAt:new Date().toISOString()});}
+  const v={...localLinks(),updatedAt:new Date().toISOString()},f=linkField();
+  try{await setDoc(doc(db,'users',curUser.uid,'data','sheetlinks'),f?{[f]:v}:v,{merge:true});}
   catch(e){console.warn('시트 연결 정보 저장 실패',e);}
 };
 function watchLinks(uid){
@@ -3200,7 +3227,7 @@ function watchLinks(uid){
   linkReady=false;
   try{
     linkUnsub=onSnapshot(doc(db,'users',uid,'data','sheetlinks'),snap=>{
-      const r=snap.exists()?snap.data():null,loc=localLinks();
+      const all=snap.exists()?snap.data():null,f=linkField(),r=all?(f?(all[f]&&typeof all[f]==='object'?all[f]:null):all):null,loc=localLinks();
       if(!r){ if(Object.values(loc).some(x=>x.url))saveLinksRemote(); linkReady=true; return; }  // 처음: 이 기기 연결을 계정에 올림
       let push=false;
       Object.entries(LINK_KEYS).forEach(([k,[u,s]])=>{
@@ -3208,8 +3235,8 @@ function watchLinks(uid){
         const R=r[k];
         if((R.url||'')===loc[k].url&&(R.key||'')===loc[k].key)return;
         lsSet(u,R.url||'');lsSet(s,R.key||'');
-        if(k==='budget'){ if(R.url)loadBudgetSheet(false); else if(sheetMode){sheetData=null;if(fbBudget)({budgetExpenses,BUDGET_CATS,budgetIncomes,BUDGET_TOTAL,BUDGET_BASE_TOTAL}=fbBudget);setSheetMode(false);} }
-        if(k==='trip'){ if(R.url)loadTripSheet(false); }
+        if(k==='budget'){ if(R.url)loadBudgetSheet(false); else if(window.APPY!==window.LEGACY_Y)useEmptyBudget(); else if(sheetMode){sheetData=null;if(fbBudget)({budgetExpenses,BUDGET_CATS,budgetIncomes,BUDGET_TOTAL,BUDGET_BASE_TOTAL}=fbBudget);setSheetMode(false);} }
+        if(k==='trip'){ if(R.url)loadTripSheet(false); else if(window.APPY!==window.LEGACY_Y)useEmptyTrip(); }
         if(k==='sched'&&window.schReloadQuiet)window.schReloadQuiet();
       });
       if(push)saveLinksRemote();
@@ -3356,7 +3383,7 @@ window.renderBudgetDash=function(){
   host.innerHTML=`
   <div class="bd-hero">
     <div class="bd-card bd-main">
-      <div class="bd-l">실제 남는 잔액 <small>올해 누계</small></div>
+      <div class="bd-l">실제 남는 잔액 <small>${window.APPY}년 누계</small></div>
       <div class="bd-big" style="color:${real<0?'var(--red)':'var(--green)'}">${wonF(real)}원</div>
       <div class="bd-gauge"><i style="width:${pc(spent)}%;background:#378ADD"></i><i style="width:${pc(planned)}%;background:#EF9F27"></i><i style="width:${pc(soon)}%;background:#E24B4A"></i></div>
       <div class="bd-leg"><span><b style="background:#378ADD"></b>지출완료 ${pc(spent).toFixed(1)}%</span><span><b style="background:#EF9F27"></b>지출예정 ${pc(planned).toFixed(1)}%</span><span><b style="background:#E24B4A"></b>곧 나갈 돈 ${pc(soon).toFixed(1)}%</span><span><b style="background:var(--surface2);border:1px solid var(--border2)"></b>남는 돈 ${Math.max(0,pc(real)).toFixed(1)}%</span></div>
@@ -3379,8 +3406,10 @@ window.renderBudgetDash=function(){
 };
 
 /* ── 출장 대시보드 ── */
+const ymdLocal=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 renderDash=function(){
-  const now=new Date(),ym=now.toISOString().slice(0,7),td=now.toISOString().slice(0,10);
+  const now=new Date(),ny=now.getFullYear(),Y=window.APPY,td=ymdLocal(now);
+  const ym=Y===ny?td.slice(0,7):Y<ny?Y+'-12':Y+'-01',ymLbl=Y===ny?'이번 달':(+ym.slice(5))+'월';
   const all=trips.filter(t=>t.status!=='excluded'),amt=t=>t.status==='done'?(t.settled||tTotal(t)):tTotal(t);
   const tot=all.reduce((s,t)=>s+amt(t),0),unpaid=all.filter(t=>t.status==='pending'),uSum=unpaid.reduce((s,t)=>s+tTotal(t),0);
   const thisM=all.filter(t=>(t.start||'').startsWith(ym));
@@ -3392,10 +3421,10 @@ renderDash=function(){
   const up=trips.filter(t=>(t.start||'')>=td).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,6);
   document.getElementById('d-banner').innerHTML='';
   document.getElementById('d-metrics').innerHTML=`
-    <div class="mc"><div class="mc-lbl">올해 출장</div><div class="mc-val">${all.length}건</div></div>
+    <div class="mc"><div class="mc-lbl">${Y}년 출장</div><div class="mc-val">${all.length}건</div></div>
     <div class="mc"><div class="mc-lbl">출장비 합계</div><div class="mc-val">${wonF(tot)}</div></div>
     <div class="mc"><div class="mc-lbl">미지급</div><div class="mc-val" style="color:var(--red)">${wonF(uSum)}</div><div class="mc-sub">${unpaid.length}건</div></div>
-    <div class="mc"><div class="mc-lbl">이번 달</div><div class="mc-val">${thisM.length}건</div><div class="mc-sub">${wonF(thisM.reduce((s,t)=>s+amt(t),0))}원</div></div>`;
+    <div class="mc"><div class="mc-lbl">${ymLbl}</div><div class="mc-val">${thisM.length}건</div><div class="mc-sub">${wonF(thisM.reduce((s,t)=>s+amt(t),0))}원</div></div>`;
   document.getElementById('d-mybiz').innerHTML=`<div class="card"><div class="bd-mon td-mon">${ks.length?ks.map(k=>{const m=mon[k],h=(m.p+m.u)/mx*100;
       return `<div title="${+k.slice(5)}월 지급 ${wonF(m.p)} · 미지급 ${wonF(m.u)}"><em>${manF(m.p+m.u)}</em><span class="stk" style="height:${Math.max(2,h)}%"><i style="flex:${m.u};background:#E24B4A"></i><i style="flex:${m.p};background:#378ADD"></i></span>${+k.slice(5)}월</div>`;}).join(''):'<div style="color:var(--text3)">자료 없음</div>'}</div>
     <div class="bd-leg" style="margin-top:8px"><span><b style="background:#378ADD"></b>지급</span><span><b style="background:#E24B4A"></b>미지급</span></div></div>`;
